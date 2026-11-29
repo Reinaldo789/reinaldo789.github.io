@@ -45,7 +45,7 @@ export const utilitariosAgrale = {
     }
   },
 
-  'Agrale Marruá AM11 G2 / AM100 G2 / AM150 G2 / AM200 G2 / AM300 G2 / AM21 / AM23 / AM31 (Cummins ISF 2.8 - Euro V / Euro III Militar)': {
+  'Agrale Marruá AM 2 G2 / AM 11 G2 / AM 21 / AM 23 / AM 31 / AM 100 G2 / AM 150 G2 / AM 200 G2 / AM 300 G2 (Cummins ISF 2.8 - Euro V / Euro III Militar)': {
     usaArla32: false,
     sistemas: [
       { sistema: 'Motor (Cummins ISF 2.8 16V Eletrônico - 150 cv) [3]', especificacao: 'SAE 15W-40 API CI-4 / CJ-4 (Low SAPS)', capacidade: '7,5 L (com filtro)', intervalo: '10.000 km ou 1 ano' },
@@ -57,7 +57,7 @@ export const utilitariosAgrale = {
     notas: {
       1: "O câmbio Eaton FSO-4505 exige obrigatoriamente óleo com especificação **API GL-4**. Nunca utilize óleo GL-5 em caixas manuais com sincronizadores de latão/bronze para evitar corrosão química.",
       2: "Eixos rígidos Dana de alta resistência. Algumas versões táticas e institucionais contam com opção de bloqueio eletrônico no eixo dianteiro (como o sistema Eaton E-Locker) para tração 100% integral em terreno crítico.",
-      3: "Referências originais Agrale (linha G2 ISF 2.8): Óleo `6033.101.213.00.2` (PSL356) | Combustível `6033.101.098.00.7` (PSC706) | Cj. Filtro de Ar `6015.001.008.00.4` (elementos internos ARS8234 / ASR234) | Direção Hidráulica `6007.007.078.00.8` (PH346) | Ar-Condicionado de cabine `6034.213.577.00.3` (peça exclusiva OEM, sem conversão direta Tecfil)."
+      3: "Referências originais Agrale (linha ISF 2.8 - AM 2, AM 11, AM 21, AM 23, AM 31 e G2): Óleo `6033.101.213.00.2` (PSL356) | Combustível `6033.101.098.00.7` (PSC706) | Cj. Filtro de Ar `6015.001.008.00.4` (elementos internos ARS8234 / ASR234) | Direção Hidráulica `6007.007.078.00.8` (PH346) | Ar-Condicionado de cabine `6034.213.577.00.3` (OEM)."
     },
     // Só o código Tecfil: as demais marcas vêm do catálogo (js/dados/filtros-de-*.js)
     filtros: {

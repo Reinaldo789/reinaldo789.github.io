@@ -993,7 +993,7 @@ export const filtrosOleo = {
     }
   },
 
-    "PSL356": {
+      "PSL356": {
     tipo: "oleo",
     especificacoes: { altura: 159, diametroExterno: 101, elemento: "Papel" },
     conversoes: {

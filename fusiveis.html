@@ -60,7 +60,7 @@ footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--mut);font-s
   <div id="lista"></div>
   <details id="glos"><summary>Significado das siglas</summary><dl id="glosl"></dl></details>
 </main>
-<footer>Fonte: manual do proprietário Toyota Hilux, via Opinautos. Confira sempre a tampa da caixa do seu veículo antes de trocar um fusível.</footer>
+<footer>Fonte: manual do proprietário Toyota Hilux 2013 (Brasil), seção 4-3. A Toyota avisa que a disposição pode variar conforme o modelo e a especificação: confira a tampa da caixa do seu veículo e use sempre fusível da mesma amperagem.</footer>
 
 <script>
 /* ===== DADOS =====
@@ -76,35 +76,35 @@ const VERSOES = [
     [4,"MINI",15,"(FOG) Faróis de neblina"],
     [5,"MINI",10,"(HORN) Buzina"],
     [6,"MINI",25,"(EFI) Sistema de injeção de combustível multiport/sequencial"],
-    [7,"MUSB",null,"(PTC NO.1) Nenhum circuito"],
-    [8,"MUSB",null,"(PWR SEAT) Banco elétrico"],
-    [9,"MUSB",null,"(PTC NO.2) Nenhum circuito"],
-    [10,"MUSB",null,"(RR CLR) Nenhum circuito"],
-    [11,"MUSB",null,"(FR HTR) Sistema do ar condicionado, fusível do A/C"],
-    [12,"MUSB",null,"(ABS NO.2) ABS, TRC e VSC"],
-    [13,"MUSB",null,"(ABS NO.1) ABS, TRC e VSC"],
-    [14,"MUSB",null,"(ALT) Sistema de carga, fusíveis PWR SEAT, FR HTR, RR CLR, AM1, IG1, PTC NO.1, PTC NO.2, PWR OUT, STOP, TAIL e OBD"],
-    [15,"MUSB",null,"(GLOW) Sistema de aquecimento do motor"],
-    [16,"MUSB",null,"(BATT P/I) Fusíveis FOG, HORN e EFI"],
-    [17,"MUSB",null,"(AM2) Partida do motor, fusíveis ST, IGN, INJ e MET"],
-    [18,"MUSB",null,"(MAIN) Fusíveis H-LP RH, H-LP LH, H-LP RL e H-LP LL"],
-    [19,"MINI",15,"(H-LP RL) Farol LD (baixo)"],
-    [20,"MINI",15,"(H-LP LL) Farol LE (baixo)"],
-    [21,"MINI",15,"(H-LP RH) Farol LD (alto) e Farol LD (baixo)"],
-    [22,"MINI",15,"(H-LP LH) Farol LE (alto) e Farol LE (baixo)"],
-    [23,"MINI",10,"(EFI No.2) Sistema de aquecimento do motor e sistema de injeção de combustível multiport/sequencial"],
-    [24,"MINI",10,"(ECU-B) Interruptores de cortesia da porta, travamento elétrico das portas, controle remoto, sensor de direção e faróis"],
-    [25,"MINI",15,"(RAD) Sistema de áudio"],
-    [26,"MINI",7.5,"(DOME) Luzes internas, luz da chave de ignição, luz individual, instrumentos e medidores, relógio, mostrador multifunção, controle remoto e farol de neblina"],
-    [27,"MINI",20,"(A/F) Sistema de controle de emissões"],
-    [28,"MINI",7.5,"(ALT-S) Sistema de carga"],
-    [29,"MINI",15,"(TURN-HAZ) Sinalizadores de emergência e de direção"],
-    [30,"MINI",7.5,"(ECU-B No.2) Sistema do ar condicionado"],
-    [31,"MINI",30,"(DCC) Fusíveis ECU-B, DOME e RAD"],
-    [32,"MINI",25,"(EDU) Sistema de injeção de combustível multiport/sequencial"],
-    [34,"MINI",7.5,"(SIREN) Sirene"],
-    [35,"MINI",10,"(ETCS) Sistema de injeção de combustível multiport/sequencial"],
-    [37,"MUSB",null,"(A/PUMP) Sistema de controle de emissões"]]},
+    [7,"MINI",25,"(EDU) Sistema de injeção de combustível multiport/sequencial"],
+    [8,"MUSB",50,"(PTC NO.1) Nenhum circuito"],
+    [9,"MUSB",30,"(PWR SEAT) Banco elétrico"],
+    [10,"MUSB",30,"(PTC NO.2) Nenhum circuito"],
+    [11,"MUSB",40,"(RR CLR) Nenhum circuito"],
+    [12,"MUSB",50,"(FR HTR) Sistema do ar condicionado, fusível do A/C"],
+    [13,"MUSB",30,"(ABS NO.2) ABS, TRC e VSC"],
+    [14,"MUSB",40,"(ABS NO.1) ABS, TRC e VSC"],
+    [15,"MUSB",100,"(ALT) Sistema de carga, fusíveis PWR SEAT, FR HTR, RR CLR, AM1, IG1, PTC NO.1, PTC NO.2, PWR OUT, STOP, TAIL e OBD"],
+    [16,"MUSB",80,"(GLOW) Sistema de aquecimento do motor"],
+    [17,"MUSB",50,"(BATT P/I) Fusíveis FOG, HORN e EFI"],
+    [18,"MUSB",30,"(AM2) Partida do motor, fusíveis ST, IGN, INJ e MET"],
+    [19,"MUSB",40,"(MAIN) Fusíveis H-LP RH, H-LP LH, H-LP RL e H-LP LL"],
+    [20,"MUSB",50,"(A/PUMP) Sistema de controle de emissões"],
+    [21,"MINI",15,"(H-LP RL) Farol LD (baixo)"],
+    [22,"MINI",15,"(H-LP LL) Farol LE (baixo)"],
+    [23,"MINI",15,"(H-LP RH) Farol LD (alto) e Farol LD (baixo)"],
+    [24,"MINI",15,"(H-LP LH) Farol LE (alto) e Farol LE (baixo)"],
+    [25,"MINI",10,"(EFI No.2) Sistema de aquecimento do motor e sistema de injeção de combustível multiport/sequencial"],
+    [26,"MINI",10,"(ECU-B) Interruptores de cortesia da porta, travamento elétrico das portas, controle remoto, sensor de direção e faróis"],
+    [27,"MINI",15,"(RAD) Sistema de áudio"],
+    [28,"MINI",7.5,"(DOME) Luzes internas, luz da chave de ignição, luz individual, instrumentos e medidores, relógio, mostrador multifunção, controle remoto e farol de neblina"],
+    [29,"MINI",20,"(A/F) Sistema de controle de emissões"],
+    [30,"MINI",10,"(ETCS) Sistema de injeção de combustível multiport/sequencial"],
+    [31,"MINI",7.5,"(ALT-S) Sistema de carga"],
+    [32,"MINI",15,"(TURN-HAZ) Sinalizadores de emergência e de direção"],
+    [33,"MINI",7.5,"(SIREN) Sirene"],
+    [34,"MINI",7.5,"(ECU-B No.2) Sistema do ar condicionado"],
+    [35,"MINI",30,"(DCC) Fusíveis ECU-B, DOME e RAD"]]},
    {nome:"Painel, lado do motorista (frente)", itens:[
     [1,"MINI",15,"(PWR OUT) Saída de energia"],
     [2,"MINI",10,"(TAIL) Iluminação do painel de instrumentos, faróis de neblina, lanternas dianteiras e traseiras, luzes da placa, injeção de combustível, mostrador multifunção e sistema automático dos faróis"],
@@ -133,7 +133,7 @@ const VERSOES = [
 ];
 
 /* ===== PÁGINA ===== */
-const CORES = {7.5:["#8b5a2b","#fff"],10:["#d64545","#fff"],15:["#6bb7e8","#08243a"],20:["#f2c230","#2b2200"],25:["#ececec","#222"],30:["#4caf6a","#06260f"],40:["#f08a24","#2b1500"]};
+const CORES = {7.5:["#8b5a2b","#fff"],10:["#d64545","#fff"],15:["#6bb7e8","#08243a"],20:["#f2c230","#2b2200"],25:["#ececec","#222"],30:["#4caf6a","#06260f"],40:["#f08a24","#2b1500"],50:["#d64545","#fff"],80:["#ececec","#222"],100:["#3a6fd8","#fff"]};
 const $ = id => document.getElementById(id);
 let v = 0, c = 0;
 const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));

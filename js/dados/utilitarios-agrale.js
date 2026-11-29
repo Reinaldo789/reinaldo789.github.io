@@ -66,7 +66,8 @@ export const utilitariosAgrale = {
       arSecundario: 'ASR234',
       combustivel: 'PSC706',
       direcaoHidraulica: 'PH346'
-    },
+     }
+  },
 
   'Agrale Marruá AM250 / AM200 MO / Escolar ORE Zero (Cummins F3.8 - Euro VI / Proconve P8)': {
     usaArla32: true,

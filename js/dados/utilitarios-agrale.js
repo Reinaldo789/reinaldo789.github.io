@@ -65,6 +65,7 @@ export const utilitariosAgrale = {
       ar: 'ARS8234',
       arSecundario: 'ASR234',
       combustivel: 'PSC706',
+      sedimentador: 'FS19925',
       direcaoHidraulica: 'PH346'
     }
   },

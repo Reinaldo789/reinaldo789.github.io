@@ -3,7 +3,8 @@ export const utilitariosToyota = {
     usaArla32: false,
     sistemas: [
       { sistema: 'Motor (1KD-FTV 3.0)', especificacao: 'SAE 15W-40 (API CF-4) | SAE 10W-40 (API SM/CF) | SAE 5W-30 (API SN/CF) [1]', capacidade: '6,9 L (com filtro) / 6,6 L (sem filtro)', intervalo: 'Ver nota [2]' },
-      { sistema: 'Câmbio Manual / Transferência', especificacao: 'Câmbio: SAE 75W-90, 80W ou 80W-90 (API GL-4 ou GL-5) | Transferência: SAE 75W-90 (API GL-4 ou GL-5)', capacidade: 'Câmbio (4x4): 2,2 L | Transferência: 1,0 L', intervalo: '40.000 km' },
+      { sistema: 'Câmbio Manual', especificacao: 'SAE 75W-90, 80W ou 80W-90 (API GL-4 ou GL-5)', capacidade: '2,2 L (4x4)', intervalo: '40.000 km' },
+      { sistema: 'Caixa de Transferência (4x4)', especificacao: 'SAE 75W-90 (API GL-4 ou GL-5)', capacidade: '1,0 L', intervalo: '40.000 km' },
       { sistema: 'Diferencial Dianteiro / Traseiro', especificacao: 'Hipóide API GL-5: SAE 90 (acima de -18 °C) ou SAE 80W / 80W-90 (abaixo de -18 °C); com A.D.D.: SAE 75W-90 [3]', capacidade: 'Diant.: 1,45 L (sem A.D.D.) / 1,65 L (com A.D.D.) | Tras.: 2,45 L (sem LSD) / 3,35 L (com LSD)', intervalo: '40.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Toyota Super Long Life (50/50)', capacidade: '9,8 L (câmbio manual)', intervalo: '40.000 km' }
     ],

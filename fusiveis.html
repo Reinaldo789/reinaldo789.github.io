@@ -30,6 +30,14 @@ input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);bor
 .amp small{display:block;font:500 11px Barlow,sans-serif;opacity:.8}
 .d b{font:600 16px "Barlow Semi Condensed",sans-serif}
 mark{background:var(--hl);color:inherit;border-radius:2px}
+.ref{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:1px 2px;font-size:14px;line-height:1.5}
+.ref b{font:600 14px "Barlow Semi Condensed",sans-serif}
+.ref i{font-style:normal;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:20px}
+summary{cursor:pointer;padding:12px 14px;font:600 17px "Barlow Semi Condensed",sans-serif}
+details dl{margin:0;padding:0 14px 12px;display:grid;grid-template-columns:max-content 1fr;gap:4px 16px}
+details dt{font:600 15px "Barlow Semi Condensed",sans-serif}
+details dd{margin:0;color:var(--mut)}
 .empty{padding:24px;text-align:center;color:var(--mut)}
 .leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .leg .amp{width:52px}
@@ -50,6 +58,7 @@ footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--mut);font-s
     <input id="q" type="search" placeholder="Ex.: buzina, farol, EFI, 15A" autocomplete="off"></label>
   <div class="leg" id="leg" aria-label="Cores por amperagem"></div>
   <div id="lista"></div>
+  <details id="glos"><summary>Significado das siglas</summary><dl id="glosl"></dl></details>
 </main>
 <footer>Fonte: manual do proprietário Toyota Hilux, via Opinautos. Confira sempre a tampa da caixa do seu veículo antes de trocar um fusível.</footer>
 
@@ -141,11 +150,46 @@ function marcar(txt, q){
   const i = txt.toLowerCase().indexOf(q);
   return i < 0 ? t : esc(txt.slice(0,i)) + "<mark>" + esc(txt.slice(i, i+q.length)) + "</mark>" + esc(txt.slice(i+q.length));
 }
+/* Siglas da Toyota em português. Adicione aqui as siglas de novas versões. */
+const GLOS = {
+ "PTC NO.1":"Aquecedor elétrico auxiliar 1","PTC NO.2":"Aquecedor elétrico auxiliar 2",
+ "PWR SEAT":"Banco elétrico","RR CLR":"Ar-condicionado traseiro","FR HTR":"Ventilador do ar-condicionado/aquecedor",
+ "ABS NO.1":"ABS (circuito 1)","ABS NO.2":"ABS (circuito 2)","ALT":"Alternador (carga da bateria)",
+ "GLOW":"Velas aquecedoras (pré-aquecimento)","BATT P/I":"Alimentação direta da bateria","AM2":"Alimentação da partida e ignição",
+ "MAIN":"Alimentação principal dos faróis","H-LP RH":"Farol direito (alto)","H-LP LH":"Farol esquerdo (alto)",
+ "H-LP RL":"Farol direito (baixo)","H-LP LL":"Farol esquerdo (baixo)",
+ "EFI No.2":"Injeção eletrônica 2","EFI":"Injeção eletrônica","ECU-B No.2":"Alimentação permanente da central 2",
+ "ECU-B":"Alimentação permanente da central","RAD":"Rádio","DOME":"Luzes internas","A/F":"Sensor de oxigênio (sonda lambda)",
+ "ALT-S":"Sinal de controle do alternador","TURN-HAZ":"Setas e pisca-alerta","DCC":"Alimentação permanente (ECU-B, DOME, RAD)",
+ "EDU":"Módulo de acionamento dos injetores","SIREN":"Sirene do alarme","ETCS":"Acelerador eletrônico",
+ "A/PUMP":"Bomba de ar das emissões","FOG":"Faróis de neblina","HORN":"Buzina","PWR OUT":"Tomada de energia",
+ "TAIL":"Lanternas e iluminação do painel","STOP":"Luz de freio","OBD":"Conector de diagnóstico (scanner)",
+ "INJ":"Injetores","ECU-IG & GAUGE":"Central e painel com chave ligada","WIP":"Limpador e lavador do para-brisa",
+ "IGN":"Ignição","ACC":"Acessórios (chave na posição ACC)","CIG":"Acendedor de cigarros","MET":"Instrumentos do painel",
+ "A/C":"Ar-condicionado","ST":"Motor de partida","AM1":"Alimentação principal (chave ligada)","IG1":"Alimentação da ignição",
+ "S-HTR":"Aquecedor do banco","4WD":"Tração 4x4","DOOR":"Travas e vidros","DEF":"Desembaçador do vidro traseiro",
+ "MIR HTR":"Desembaçador dos retrovisores","MIR-HTR":"Desembaçador dos retrovisores","PWR":"Vidros elétricos"
+};
+const CODES = Object.keys(GLOS).sort((a,b) => b.length - a.length);
+const RE = new RegExp("(?<![A-Za-z0-9/&.-])(" + CODES.map(s => s.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&")).join("|") + ")(?![A-Za-z0-9/&.-])", "g");
+
+function descHtml(txt, q){
+  let out = "", last = 0, m;
+  RE.lastIndex = 0;
+  while((m = RE.exec(txt))){
+    out += marcar(txt.slice(last, m.index), q);
+    out += `<span class="ref"><b>${marcar(m[1], q)}</b> <i>${esc(GLOS[m[1]])}</i></span>`;
+    last = m.index + m[1].length;
+  }
+  return out + marcar(txt.slice(last), q);
+}
+const codigo = it => { const m = it[3].match(/^\(([^)]+)\)/); return m ? m[1] : ""; };
 function linha(it, q){
   const [n, tipo, a, d] = it;
   const m = d.match(/^\(([^)]+)\)\s*(.*)$/);
   const nome = m ? m[1] : "", resto = m ? m[2] : d;
-  return `<div class="f"><div class="n">${n}</div>${chip(a, tipo)}<div class="d">${nome ? `<b>${marcar(nome, q)}</b><br>` : ""}${marcar(resto, q)}</div></div>`;
+  const sig = GLOS[nome] ? ` <span style="font-weight:500;color:var(--mut)">· ${marcar(GLOS[nome], q)}</span>` : "";
+  return `<div class="f"><div class="n">${n}</div>${chip(a, tipo)}<div class="d">${nome ? `<b>${marcar(nome, q)}</b>${sig}<br>` : ""}${descHtml(resto, q)}</div></div>`;
 }
 function render(){
   const ver = VERSOES[v], q = $("q").value.trim().toLowerCase();
@@ -157,7 +201,7 @@ function render(){
   const lista = q ? ver.caixas : [ver.caixas[c]];
   let html = "", achou = 0;
   for(const cx of lista){
-    const its = q ? cx.itens.filter(it => (it[3] + " " + ampTxt(it[2]) + " " + it[1] + " " + it[0]).toLowerCase().includes(q)) : cx.itens;
+    const its = q ? cx.itens.filter(it => (it[3] + " " + (GLOS[codigo(it)] || "") + " " + ampTxt(it[2]) + " " + it[1] + " " + it[0]).toLowerCase().includes(q)) : cx.itens;
     if(!its.length) continue;
     achou += its.length;
     html += `<section class="box"><h2>${cx.nome}</h2>${its.map(it => linha(it, q)).join("")}</section>`;
@@ -171,6 +215,7 @@ document.addEventListener("click", e => {
   render();
 });
 $("q").addEventListener("input", render);
+$("glosl").innerHTML = Object.keys(GLOS).sort().map(k => `<dt>${esc(k)}</dt><dd>${esc(GLOS[k])}</dd>`).join("");
 render();
 </script>
 </body>

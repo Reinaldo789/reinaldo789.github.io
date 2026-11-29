@@ -993,29 +993,25 @@ export const filtrosOleo = {
     }
   },
 
-  "PSL356": {
+    "PSL356": {
     tipo: "oleo",
-    url: "https://catalogo.tecfil.com.br/search/psl356/produto/1473",
-    especificacoes: { altura: null, diametroExterno: null, diametroInterno: null, rosca: null, elemento: "Papel" },
+    especificacoes: { altura: 159, diametroExterno: 101, elemento: "Papel" },
     conversoes: {
       "Authomix": ["FOL0356"], "Cummins": ["5266016"], "Fleetguard": ["LF17356"],
-      "Japanparts": ["FOBR91S"], "Js Asakashi": ["CP40001"], "Tecfil": ["PSL356"],
-      "Volkswagen": ["23B115403"], "Wega": ["WOP1002"]
+      "Japanparts": ["FOBR91S"], "Js Asakashi": ["CP40001"], "Volkswagen": ["23B115403"],
+      "Wega": ["WOP1002"]
     },
     aplicacoes: {
-      "Outros": [
-        ["Foton Aumark", "3.50 (AK)", "CUMMINS 2.8D"],
-        ["2012 - >", "Diesel", "JAC MOTORS"],
-        ["T140 Mecânico", "2.8 140cv Cummins", "2012"]
+      "Volkswagen": [
+        ["6160 Delivery","Cummins ISF 2.8L 160cv","2017 - >"],
+        ["4150 (Delivery) - Cummins ISF","2.8 16V","2017 - >"],
+        ["Express (Delivery) - Cummins ISF","2.8 16V","2017 - >"]
       ],
-      "- >": [
-        ["Diesel VOLKSWAGEN", "4150", "(Delivery) - Cummins ISF"],
-        ["2.8 16V 2017", "- >", "Diesel"],
-        ["6160 Delivery", "Cummins ISF 2.8L 160cv", "2017"],
-        ["Diesel Express", "(Delivery) - Cummins ISF", "2.8 16V"]
+      "Foton": [
+        ["Aumark 3.50 (AK)","CUMMINS 2.8D","2012 - >"]
       ],
-      "-": [
-
+      "Jac Motors": [
+        ["T140 Mecânico","2.8 140cv Cummins","2012 - >"]
       ]
     }
   },

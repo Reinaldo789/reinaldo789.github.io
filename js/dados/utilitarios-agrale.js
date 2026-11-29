@@ -57,7 +57,7 @@ export const utilitariosAgrale = {
     notas: {
       1: "O câmbio Eaton FSO-4505 exige obrigatoriamente óleo com especificação **API GL-4**. Nunca utilize óleo GL-5 em caixas manuais com sincronizadores de latão/bronze para evitar corrosão química.",
       2: "Eixos rígidos Dana de alta resistência. Algumas versões táticas e institucionais contam com opção de bloqueio eletrônico no eixo dianteiro (como o sistema Eaton E-Locker) para tração 100% integral em terreno crítico.",
-      3: "Referências originais Agrale (linha ISF 2.8 - AM 2, AM 11, AM 21, AM 23, AM 31 e G2): Óleo `6033.101.213.00.2` (PSL356) | Combustível `6033.101.098.00.7` (PSC706) | Cj. Filtro de Ar `6015.001.008.00.4` (elementos internos ARS8234 / ASR234) | Direção Hidráulica `6007.007.078.00.8` (PH346) | Ar-Condicionado de cabine `6034.213.577.00.3` (OEM)."
+      3: "O sistema de combustível possui 2 estágios: o filtro principal no motor (**Tecfil PSC706** / Fleetguard FF5706) e o filtro separador de água no chassi (**Agrale 6033.101.098.00.7** / **Wega FCD0960** / **Fleetguard FS19925**, sem equivalente direto na linha Tecfil). Demais códigos OEM Agrale: Óleo `6033.101.213.00.2` (PSL356) | Ar `6015.001.008.00.4` (ARS8234 / ASR234) | Direção Hidráulica `6007.007.078.00.8` (PH346) | Ar-Condicionado `6034.213.577.00.3`."
     },
     // Só o código Tecfil: as demais marcas vêm do catálogo (js/dados/filtros-de-*.js)
     filtros: {
@@ -65,10 +65,8 @@ export const utilitariosAgrale = {
       ar: 'ARS8234',
       arSecundario: 'ASR234',
       combustivel: 'PSC706',
-      sedimentador: 'PSD925',
       direcaoHidraulica: 'PH346'
-    }
-  },
+    },
 
   'Agrale Marruá AM250 / AM200 MO / Escolar ORE Zero (Cummins F3.8 - Euro VI / Proconve P8)': {
     usaArla32: true,

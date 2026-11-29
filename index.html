@@ -981,7 +981,7 @@ function corpoFiltro(g, resumo, titulo){
     var fmt = function(v, un){ if(v === null || v === undefined || v === "") return null; if(v === true) return "Sim"; if(v === false) return "Não"; return String(v)+(un && typeof v === "number" ? " "+un : ""); };
     var linhas = [["Elemento", fmt(e.elemento)], ["Altura", fmt(e.altura,"mm")], ["Ø int. / largura", fmt(e.diametroInterno,"mm")], ["Ø ext. / comprimento", fmt(e.diametroExterno,"mm")], ["Ø rosca", fmt(e.rosca)], ["Válvula anti-retorno", fmt(e.valvulaAntiRetorno)], ["Válvula de alívio", fmt(e.valvulaAlivio)], ["Peso líquido", fmt(e.pesoLiquido,"kg")], ["Peso bruto", fmt(e.pesoBruto,"kg")], ["Caixa (un.)", fmt(e.caixa)], ["Observação", fmt(e.observacao)]]
       .filter(function(l){ return l[1] !== null; });
-    if(linhas.length) h += '<h2>Especificações técnicas</h2><div class="grade-sis"><article class="cartao-sis"><dl>'+linhas.map(function(l){
+    if(linhas.length && !resumo) h += '<h2>Especificações técnicas</h2><div class="grade-sis"><article class="cartao-sis"><dl>'+linhas.map(function(l){
       return '<div><dt>'+esc(l[0])+'</dt><dd>'+esc(l[1])+'</dd></div>';
     }).join("")+'</dl></article></div>';
     h += tit + hCod;
@@ -1074,7 +1074,7 @@ function abaFiltros(v, aba){
       var g = GRUPOS[t+"|"+compacto(p.cod)];
       if(!g) return;
       fichas++;
-      h += '<section class="ficha-filtro">'+corpoFiltro(g, true, esc(rotulo+" Tecfil "+g.cod)+(p.rot ? ' <small>('+esc(p.rot)+')</small>' : ''))+'</section>';
+      h += '<section class="ficha-filtro">'+corpoFiltro(g, true, esc("Filtro Tecfil "+g.cod)+(p.rot ? ' <small>('+esc(p.rot)+')</small>' : ''))+'</section>';
     });
     /* sem ficha para este filtro: mostra os códigos que existirem, em linha */
     if(!fichas) h += '<section class="ficha-filtro"><h2>'+esc(rotulo)+'</h2>'+tabelaFiltros(v.dados, [t])+'</section>';

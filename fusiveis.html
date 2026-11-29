@@ -42,6 +42,24 @@ details dd{margin:0;color:var(--mut)}
 .dgs{overflow-x:auto;padding:0 14px}
 .dgw{position:relative;width:100%;min-width:480px;max-width:720px;margin:12px auto}
 .dgw .dg{margin:0;max-width:none}
+/* Popup estilo Opinautos */
+.dgw{position:relative}
+.popup-dim{position:absolute;inset:0;background:rgba(0,0,0,.62);z-index:5;display:block;padding:12px;pointer-events:auto}
+.popup-arrow{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;overflow:visible}
+.popup-fusivel{z-index:10}
+.hs.target-fuse{z-index:9;border:3px solid #ffcc00!important;background:rgba(255,204,0,.62)!important;box-shadow:0 0 0 5px rgba(255,204,0,.45),0 0 18px #ffcc00!important;animation:pulseFuse 1s ease-in-out infinite alternate}
+@keyframes pulseFuse{from{box-shadow:0 0 0 2px rgba(255,204,0,.3)}to{box-shadow:0 0 0 8px rgba(255,204,0,.75),0 0 18px #ffcc00}}
+.popup-fusivel{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;color:#333;border-radius:8px;padding:30px 20px 18px;max-width:460px;width:min(92%,460px);box-shadow:0 12px 35px rgba(0,0,0,.5);font-family:Barlow,system-ui,sans-serif}
+.popup-dim.card-bottom .popup-fusivel{top:auto;bottom:12px}
+.popup-dim.card-top .popup-fusivel{top:12px;bottom:auto}
+.popup-fusivel .top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.popup-fusivel .num{font-size:25px;font-weight:700;color:#333}
+.popup-fusivel .tipo{font-size:20px;color:#7895b7}
+.popup-fusivel .amp-popup{background:#123fc1;color:#fff;border-radius:5px;padding:7px 12px;font-size:20px;font-weight:700;margin-left:auto}
+.popup-fusivel .desc{font-size:22px;line-height:1.35;color:#444}
+.popup-fusivel .close{position:absolute;right:8px;top:6px;border:0;background:transparent;color:#333;font-size:25px;cursor:pointer;padding:3px 8px}
+.popup-dim .popup-fusivel{padding-top:30px}
+
 .hs{position:absolute;padding:0;margin:0;background:transparent;border:2px solid transparent;border-radius:3px;cursor:pointer}
 .hs:hover{border-color:#f2a900}
 .hs:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
@@ -56,6 +74,17 @@ details dd{margin:0;color:var(--mut)}
 .leg .amp{width:52px}
 footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--mut);font-size:14px}
 @media(max-width:520px){.f{grid-template-columns:34px 64px 1fr;gap:8px}}
+
+/* Melhorias de navegação e resultados */
+.jumpbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.jumpbar a{display:inline-block;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:6px;font-weight:600}
+.jumpbar a:hover{border-color:var(--acc);color:var(--acc)}
+.searchmeta{font-size:14px;color:var(--mut);margin:0 0 12px}
+.box{scroll-margin-top:12px}
+.f:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.f.on{background:var(--hl)}
+@media(max-width:520px){.jumpbar a{flex:1 1 calc(50% - 8px);text-align:center}}
+
 </style>
 </head>
 <body>
@@ -69,6 +98,8 @@ footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--mut);font-s
   <div class="row" id="caixas" role="group" aria-label="Caixa de fusíveis"></div>
   <label class="row" style="display:block;margin-top:0"><span class="info" style="display:block;margin-bottom:4px">Buscar em todas as caixas desta versão</span>
     <input id="q" type="search" placeholder="Ex.: buzina, farol, EFI, 15A" autocomplete="off"></label>
+  <div class="jumpbar" id="jumpbar" aria-label="Ir direto para uma caixa"></div>
+  <p class="searchmeta" id="searchmeta" aria-live="polite"></p>
   <div class="leg" id="leg" aria-label="Cores por amperagem"></div>
   <div id="lista"></div>
   <details id="glos"><summary>Significado das siglas</summary><dl id="glosl"></dl></details>
@@ -218,29 +249,68 @@ function render(){
   $("versoes").innerHTML = VERSOES.map((x,i)=>`<button class="tab" aria-pressed="${i===v}" data-v="${i}">${x.nome}</button>`).join("");
   $("caixas").style.display = q ? "none" : "flex";
   $("caixas").innerHTML = ver.caixas.map((x,i)=>`<button class="tab" aria-pressed="${i===c}" data-c="${i}">${x.nome}</button>`).join("");
+  $("jumpbar").innerHTML = ver.caixas.map((x,i)=>`<a href="#caixa-${i}" data-jump="${i}">${x.nome}</a>`).join("");
   $("leg").innerHTML = Object.keys(CORES).map(a => chip(+a, "").replace("<small></small>","")).join("");
-  let html = "";
+  let html = "", total = 0;
   ver.caixas.forEach((cx, ci) => {
     if(!q && ci !== c) return;
     const its = q ? cx.itens.filter(it => (it[3] + " " + (GLOS[codigo(it)] || "") + " " + ampTxt(it[2]) + " " + it[1] + " " + it[0]).toLowerCase().includes(q)) : cx.itens;
-    if(!its.length) return;
+    if(!its.length) return; total += its.length;
     const ativo = sel && sel.c === ci ? cx.itens.find(it => it[0] === sel.n) : null;
     let fig = "";
     if(!q && cx.img){
-      const hs = (cx.hs || []).map(h => `<button class="hs" data-c="${ci}" data-n="${h[0]}" aria-pressed="${!!ativo && ativo[0] === h[0]}" aria-label="Fusível ${h[0]}" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;height:${h[4]}%"></button>`).join("");
-      fig = `<div class="dgs"><div class="dgw"><img class="dg" src="${cx.img}" alt="Diagrama da caixa: ${cx.nome}">${hs}</div></div>` +
-            `<div class="call">${ativo ? linha(ativo, "", true) : '<p class="dica">Toque em um fusível do desenho para ver o que ele alimenta.</p>'}</div>`;
+      const hs = (cx.hs || []).map(h => `<button class="hs${ativo && ativo[0] === h[0] ? " target-fuse" : ""}" data-c="${ci}" data-n="${h[0]}" aria-pressed="${!!ativo && ativo[0] === h[0]}" aria-label="Fusível ${h[0]}" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;height:${h[4]}%"></button>`).join("");
+      const popup = ativo ? `<div class="popup-dim" data-dismiss="1"><svg class="popup-arrow" aria-hidden="true"><defs><marker id="arrowhead" markerWidth="14" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 6 L1 11 Z" fill="#ffcc00" stroke="#252525" stroke-width="1.2"/></marker></defs><line id="popup-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="#252525" stroke-width="8" stroke-linecap="round"/><line id="popup-arrow-core" x1="0" y1="0" x2="0" y2="0" stroke="#ffcc00" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowhead)"/></svg><div class="popup-fusivel" role="dialog" aria-modal="true" aria-label="Detalhes do fusível ${ativo[0]}" data-popup-card><button class="close" type="button" aria-label="Fechar popup" data-close-popup>×</button><div class="top"><span class="num">${ativo[0]}</span><span class="tipo">Fusível ${esc(ativo[1])}</span><span class="amp-popup">${ativo[2]===null?esc(ativo[1]):ativo[2]+"A"}</span></div><div class="desc">${descHtml(ativo[3], "")}</div></div></div>` : "";
+      fig = `<div class="dgs"><div class="dgw"><img class="dg" src="${cx.img}" alt="Diagrama da caixa: ${cx.nome}" loading="lazy">${hs}${popup}</div></div>`;
     }
-    html += `<section class="box"><h2>${cx.nome}</h2>${fig}${its.map(it => linha(it, q, false, sel && sel.c === ci && sel.n === it[0], ci)).join("")}</section>`;
+    html += `<section class="box" id="caixa-${ci}"><h2>${cx.nome}</h2>${fig}${its.map(it => linha(it, q, false, sel && sel.c === ci && sel.n === it[0], ci)).join("")}</section>`;
   });
-  $("lista").innerHTML = html || `<div class="empty">Nenhum fusível encontrado para “${esc(q)}”. Tente outro nome ou apague a busca.</div>`;
+  $("searchmeta").textContent = q ? `${total} resultado(s) em ${ver.caixas.length} caixa(s). A pesquisa considera posição, amperagem, tipo, sigla e descrição.` : `Exibindo a caixa selecionada. Use os atalhos acima para navegar entre as caixas.`;
+  $("lista").innerHTML = html || `<div class="empty">Nenhum fusível encontrado para “${esc(q)}”. Tente nome do circuito, sigla, posição ou amperagem (ex.: 15A).</div>`;
 }
+
 document.addEventListener("click", e => {
+  if(e.target.closest("[data-close-popup]") || (e.target.closest(".popup-dim") && !e.target.closest("[data-popup-card]"))){ sel=null; render(); return; }
+  const jump = e.target.closest("a[data-jump]");
+  if(jump){ e.preventDefault(); c = +jump.dataset.jump; sel = null; $("q").value = ""; render(); document.getElementById("caixa-"+c)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   const h = e.target.closest("button.hs, .f[data-n]");
   if(h){
     const nc = +h.dataset.c, nn = +h.dataset.n;
-    sel = (sel && sel.c === nc && sel.n === nn) ? null : {c: nc, n: nn};
-    c = nc; render(); return;
+    if(h.matches(".f[data-n]")) $("q").value = "";
+    sel = {c: nc, n: nn};
+    c = nc; render();
+    requestAnimationFrame(() => {
+      const sec = document.getElementById("caixa-"+nc), wrap = sec?.querySelector(".dgw");
+      if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+      const desenharSeta = () => {
+        const target = wrap?.querySelector(`.hs[data-n="${nn}"]`), card = wrap?.querySelector("[data-popup-card]"), svg = wrap?.querySelector(".popup-arrow"), dark = wrap?.querySelector(".popup-dim");
+        const line = wrap?.querySelector("#popup-arrow-line"), core = wrap?.querySelector("#popup-arrow-core");
+        if(!wrap || !target || !card || !line || !core || !svg || !dark) return;
+        const wr=wrap.getBoundingClientRect(), tr=target.getBoundingClientRect();
+        // Posiciona a caixa de informação no lado oposto ao fusível para nunca cobrir sua posição.
+        const targetY = tr.top + tr.height/2 - wr.top;
+        dark.classList.toggle("card-bottom", targetY < wr.height/2);
+        dark.classList.toggle("card-top", targetY >= wr.height/2);
+        const cr=card.getBoundingClientRect();
+        svg.setAttribute("viewBox",`0 0 ${wr.width} ${wr.height}`);
+        // A seta parte da borda mais próxima do popup e termina exatamente no centro do fusível.
+        const tx=tr.left+tr.width/2, ty=tr.top+tr.height/2;
+        const cx=cr.left+cr.width/2, cy=cr.top+cr.height/2;
+        const dx=tx-cx, dy=ty-cy;
+        const sx=(cr.width/2-8)/Math.max(Math.abs(dx),1);
+        const sy=(cr.height/2-8)/Math.max(Math.abs(dy),1);
+        const scale=Math.min(sx,sy);
+        const x1=cx+dx*scale, y1=cy+dy*scale;
+        const x2=tx, y2=ty;
+        [[line,x1,y1,x2,y2],[core,x1,y1,x2,y2]].forEach(([el,a,b,c,d])=>{
+          el.setAttribute("x1",a-wr.left); el.setAttribute("y1",b-wr.top);
+          el.setAttribute("x2",c-wr.left); el.setAttribute("y2",d-wr.top);
+        });
+      };
+      // Aguarda a rolagem suave e o layout do popup; redesenha após a imagem terminar de carregar.
+      setTimeout(() => { wrap?.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(desenharSeta,500); }, 180);
+      window.addEventListener("resize", desenharSeta, {once:true});
+    }); return;
   }
   const b = e.target.closest("button.tab"); if(!b) return;
   if(b.dataset.v !== undefined){ v = +b.dataset.v; c = 0; }
@@ -248,6 +318,7 @@ document.addEventListener("click", e => {
   sel = null;
   render();
 });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && sel){ sel=null; render(); } });
 $("q").addEventListener("input", render);
 $("glosl").innerHTML = Object.keys(GLOS).sort().map(k => `<dt>${esc(k)}</dt><dd>${esc(GLOS[k])}</dd>`).join("");
 render();

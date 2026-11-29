@@ -929,39 +929,31 @@ export const filtrosCombustivel = {
     }
   },
 
-  "PSC706": {
+   "PSC706": {
     tipo: "combustivel",
-    url: "https://catalogo.tecfil.com.br/search/psc706/produto/1039",
-    especificacoes: { altura: null, diametroExterno: null, diametroInterno: null, rosca: null, elemento: "Papel" },
+    especificacoes: { altura: 211.5, diametroExterno: 92, rosca: "M100 x 4", elemento: "Papel" },
     conversoes: {
       "Authomix": ["FCO0706"], "Baldwin": ["BF9885"], "Cummins": ["5262311"],
-      "Donaldson": ["P555706", "P555776"], "Fleetguard": ["FF5706", "FF5776"], "Japanparts": ["FCBR58S"],
+      "Donaldson": ["P555706","P555776"], "Fleetguard": ["FF5706","FF5776"], "Japanparts": ["FCBR58S"],
       "Js Asakashi": ["FS4001"], "Parker": ["RC828"], "Tecfil": ["PSC706"],
       "Turbo Filtros": ["TBC5706"], "Volkswagen": ["2P0127177"], "Vox": ["FBD706"],
-      "Wega": ["FCD4000"],
-      "Mann": ["WK 842/22"],
-      "Mahle": ["KL 432"],
-      "Fram": ["PS9801"]
+      "Wega": ["FCD4000"]
     },
     aplicacoes: {
       "Volare": [
-        ["Volare V8L MV8L - (Euro 6)", "F 3.8 - 175 cv (129 kW)", "2023"]
+        ["Volare V8L MV8L - (Euro 6)","F 3.8 - 175 cv (129 kW)","2023 - >"],
+        ["Volare V9L ON - Fly 9 - Attack 9 (Euro 6)","F 3.8 - 175 cv (129 kW)","2023 - >"]
       ],
-      "- >": [
-        ["Diesel Volare V9L", "ON - Fly 9 - Attack 9 (Euro 6)", "F 3.8 - 175 cv (129 kW)"],
-        ["2023 - >", "Diesel", "VOLKSWAGEN"],
-        ["10160 Euro 5", "Cummins ISF 160", "2012"],
-        ["Diesel 11180", "Delivery", "Cummins ISF 3.8L 175cv"],
-        ["2017 - >", "Diesel", "5150E"],
-        ["Euro 5 Cummins ISF SCR 3.6", "2011", "- >"],
-        ["6160 Delivery", "Cummins ISF 2.8L 160cv", "2017"],
-        ["Diesel 8160", "Delivery - Euro 5", "Cummins ISF SCR 3.8"],
-        ["2012 - >", "Diesel", "9160"],
-        ["Delivery - Euro 5 Cummins ISF SCR 3.8", "2012", "- >"],
-        ["9160OD PLUS", "Cummins", "01/2012"],
-        ["Diesel 9170", "Delivery", "Cummins"],
-        ["2017 - >", "Diesel", "Delivery 9.160"],
-        ["4x2 - Turbo Cummins ISF 3.8", "2013", "- 2018"]
+      "Volkswagen": [
+        ["10160 Euro 5","Cummins ISF 160","2012 - >"],
+        ["11180 Delivery","Cummins ISF 3.8L 175cv","2017 - >"],
+        ["5150E Euro 5","Cummins ISF SCR 3.6","2011 - >"],
+        ["6160 Delivery","Cummins ISF 2.8L 160cv","2017 - >"],
+        ["8160 Delivery - Euro 5","Cummins ISF SCR 3.8","2012 - >"],
+        ["9160 Delivery - Euro 5","Cummins ISF SCR 3.8","2012 - >"],
+        ["9160OD PLUS","Cummins","01/2012 - >"],
+        ["9170 Delivery","Cummins","2017 - >"],
+        ["Delivery 9.160 4x2 - Turbo","Cummins ISF 3.8","2013 - 2018"]
       ]
     }
   },

@@ -21,6 +21,33 @@ export const filtrosCombustivel = {
       ]
     }
   },
+   
+   "FS19925": {
+    tipo: "combustivel",
+    especificacoes: { altura: 127, diametroExterno: 81, rosca: "M24 x 1,5", elemento: "Papel", observacao: "SEPARADOR DE ÁGUA" },
+    conversoes: {
+      "Agrale": ["6033101098007", "6033.101.098.00.7"],
+      "Cummins": ["5264870"],
+      "Filtron": ["PE8511"],
+      "Fleetguard": ["FS19925"],
+      "Japanparts": ["FCBR104S"],
+      "Sakura": ["ES57010"],
+      "Wega": ["FCD0960", "FCD-0960"]
+    },
+    aplicacoes: {
+      "Agrale": [
+        ["Marruá AM100", "2.8 Cummins ISF 2.8 Diesel", "2012 - 2015"],
+        ["Marruá AM150 CD", "2.8 Cummins ISF 2.8 Diesel", "2012 - 2015"],
+        ["Marruá AM200 CC", "2.8 Cummins ISF 2.8 Diesel", "2012 - 2025"],
+        ["Marruá AM200 CD", "2.8 Cummins ISF 2.8 Diesel", "2013 - 2015"],
+        ["Marruá AM200 CD G2", "2.8 Cummins ISF 2.8 Diesel", "2014 - 2025"],
+        ["Marruá AM250 CD", "2.8 Cummins ISF 2.8 Diesel", "2021 - 2022"]
+      ],
+      "Foton": [
+        ["Aumark 3.50AK", "2.8 TB Diesel", "2012 - >"]
+      ]
+    }
+  },
 
      "PSC454": {
     tipo: "combustivel",

@@ -38,11 +38,31 @@ export const caminhoesVW = {
       sedimentador: 'PSD480'
     }
   },
-  
-  'Volkswagen Worker / Constellation (Motores Cummins ISB 3.9 / 6.7 - Euro III / Euro V)': {
+
+  'Volkswagen Worker / Comercial (Motor MWM - Bomba Rotativa e Bomba Elétrica no Cavalete)': {
+    usaArla32: false,
+    sistemas: [
+      { sistema: 'Motor (MWM - Bomba Rotativa / Bomba Elétrica)', especificacao: 'SAE 15W-40 API CI-4 / CH-4 (Mineral)', capacidade: '11,0 L a 16,0 L (conforme motor/cárter)', intervalo: '10.000 km' },
+      { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4 / GL-5', capacidade: '5,0 L a 7,5 L', intervalo: '50.000 km' },
+      { sistema: 'Diferencial Traseiro (Meritor / Dana)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '8,5 L a 15,0 L', intervalo: '50.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Corretivo / Orgânico (50/50)', capacidade: '18,0 L a 28,0 L', intervalo: '1 ano ou 40.000 km' }
+    ],
+    notas: {
+      1: "Configuração com bomba injetora rotativa e bomba elétrica no cavalete do filtro (sem ARLA 32). Conferir o tipo de rosca/copo do cavalete e a pressão da bomba elétrica para não saturar ou vazar o elemento filtrante, além de drenar água com frequência."
+    },
+    filtros: {
+      oleo: 'PSL339 / PSL340',
+      ar: 'ARS9839 / ARL8891',
+      arSecundario: 'ASR839',
+      combustivel: 'PSC491 / PSC71',
+      sedimentador: 'PSD970/1 / PSD480'
+    }
+  },
+
+  'Volkswagen Worker / Constellation (Motor Cummins ISB 3.9 - 4 cil. - Euro III / Euro V)': {
     usaArla32: true,
     sistemas: [
-      { sistema: 'Motor (Cummins ISB 4 cilindros / 6 cilindros)', especificacao: 'SAE 15W-40 CI-4 / CK-4 ou 10W-40 Semissintético (API CI-4 / CES 20081)', capacidade: 'ISB 3.9: 11,0 L | ISB 6.7: 18,0 L (com filtro)', intervalo: '20.000 km' },
+      { sistema: 'Motor (Cummins ISB 3.9 - 4 cilindros)', especificacao: 'SAE 15W-40 CI-4 / CK-4 ou 10W-40 Semissintético (API CI-4 / CES 20081)', capacidade: '11,0 L (com filtro)', intervalo: '20.000 km' },
       { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4 / GL-5', capacidade: '6,0 L a 11,0 L', intervalo: '60.000 km' },
       { sistema: 'Diferencial Traseiro (Meritor / Dana)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 16,0 L', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico concentrado (50/50)', capacidade: '25,0 L a 35,0 L', intervalo: '2 anos ou 100.000 km' }
@@ -53,7 +73,29 @@ export const caminhoesVW = {
     filtros: {
       oleo: 'PSL283',
       ar: 'ARL8891',
-      combustivel: 'PSC75'
+      arSecundario: 'ASR839',
+      combustivel: 'PSC75',
+      sedimentador: 'PSD470/1 / PSD980'
+    }
+  },
+
+  'Volkswagen Worker / Constellation (Motor Cummins ISB 6.7 - 6 cil. - Euro III / Euro V)': {
+    usaArla32: true,
+    sistemas: [
+      { sistema: 'Motor (Cummins ISB 6.7 - 6 cilindros)', especificacao: 'SAE 15W-40 CI-4 / CK-4 ou 10W-40 Semissintético (API CI-4 / CES 20081)', capacidade: '18,0 L a 19,5 L (com filtro)', intervalo: '20.000 km' },
+      { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4 / GL-5', capacidade: '6,0 L a 11,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial Traseiro (Meritor / Dana)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 16,0 L', intervalo: '60.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico concentrado (50/50)', capacidade: '25,0 L a 35,0 L', intervalo: '2 anos ou 100.000 km' }
+    ],
+    notas: {
+      1: "Aplicações equipadas com sistema SCR exigem abastecimento contínuo de ARLA 32. Verificar o torque das abraçadeiras do intercooler periodicamente."
+    },
+    filtros: {
+      oleo: 'PSL283',
+      ar: 'ARL8891',
+      arSecundario: 'ASR839',
+      combustivel: 'PSC75',
+      sedimentador: 'PSD470/1 / PSD980'
     }
   },
 
@@ -75,10 +117,10 @@ export const caminhoesVW = {
     }
   },
 
-  'Volkswagen Delivery / Constellation (Motores MAN D08 - Euro V / Euro VI)': {
+  'Volkswagen Delivery / Constellation (Motor MAN D0834 - 4.6L / 4 cil. - Euro V / Euro VI)': {
     usaArla32: true,
     sistemas: [
-      { sistema: 'Motor (MAN D0834 / D0836 - 4.6L e 6.9L)', especificacao: 'SAE 10W-40 Semissintético ou 15W-40 (Norma MAN 3275 / MB 228.31 - Low SAPS)', capacidade: 'D0834 (4 cil): 15,0 L | D0836 (6 cil): 23,0 L', intervalo: '30.000 km (conforme aplicação)' },
+      { sistema: 'Motor (MAN D0834 - 4.6L / 4 cil)', especificacao: 'SAE 10W-40 Semissintético ou 15W-40 (Norma MAN 3275 / MB 228.31 - Low SAPS)', capacidade: '16,5 L (com filtro)', intervalo: '30.000 km (conforme aplicação)' },
       { sistema: 'Câmbio Manual / Automatizado V-Tronic', especificacao: 'Óleo Sintético para transmissões ZF / Eaton homologado', capacidade: '8,0 L a 12,0 L', intervalo: '80.000 km' },
       { sistema: 'Diferencial Traseiro', especificacao: 'SAE 85W-140 API GL-5', capacidade: '14,0 L a 18,0 L', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico MAN / Long Life (50/50)', capacidade: '30,0 L a 42,0 L', intervalo: '2 anos ou 120.000 km' }
@@ -87,9 +129,31 @@ export const caminhoesVW = {
       1: "Motores MAN D08 utilizam sistema EGR refrigerado ou SCR dependendo do ano/modelo, exigindo rigorosamente o uso de óleos com especificação Low SAPS para evitar obstrução do sistema de escape."
     },
     filtros: {
-      oleo: 'PEL1998',
-      ar: 'ARL8892',
-      combustivel: 'PSD960'
+      oleo: 'PEL807 / PEL1998',
+      ar: 'ARS5139 / ARL8892',
+      arSecundario: 'ASR139',
+      combustivel: 'PEC3023',
+      sedimentador: 'PSD470/1 / PSD960'
+    }
+  },
+
+  'Volkswagen Delivery / Constellation (Motor MAN D0836 - 6.9L / 6 cil. - Euro V / Euro VI)': {
+    usaArla32: true,
+    sistemas: [
+      { sistema: 'Motor (MAN D0836 - 6.9L / 6 cil)', especificacao: 'SAE 10W-40 Semissintético ou 15W-40 (Norma MAN 3275 / MB 228.31 - Low SAPS)', capacidade: '27,5 L (com filtro)', intervalo: '30.000 km (conforme aplicação)' },
+      { sistema: 'Câmbio Manual / Automatizado V-Tronic', especificacao: 'Óleo Sintético para transmissões ZF / Eaton homologado', capacidade: '8,0 L a 12,0 L', intervalo: '80.000 km' },
+      { sistema: 'Diferencial Traseiro', especificacao: 'SAE 85W-140 API GL-5', capacidade: '14,0 L a 18,0 L', intervalo: '60.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico MAN / Long Life (50/50)', capacidade: '30,0 L a 42,0 L', intervalo: '2 anos ou 120.000 km' }
+    ],
+    notas: {
+      1: "Motores MAN D08 utilizam sistema EGR refrigerado ou SCR dependendo do ano/modelo, exigindo rigorosamente o uso de óleos com especificação Low SAPS para evitar obstrução do sistema de escape."
+    },
+    filtros: {
+      oleo: 'PEL807 / PEL1998 / WEGA WOE-473',
+      ar: 'ARS5139 / ARL8892',
+      arSecundario: 'ASR139',
+      combustivel: 'PEC3023',
+      sedimentador: 'PSD470/1 / PSD960 / WEGA FCD-0952'
     }
   }
 };

@@ -336,11 +336,11 @@ body{transition:background-color .25s,color .25s}
 .tabela-app thead th{background:var(--cartao);font-size:.8rem;color:var(--suave)}
 .tabela-app .linha-marca th{background:var(--papel);color:var(--ambar-txt)}
 .botao-cat{display:inline-block;padding:9px 16px;border-radius:10px;background:var(--ambar);color:#003772;font-weight:600;text-decoration:none}
-/* ---------- Destaque do nome do filtro na aba do veículo ---------- */
-.titulo-filtro{margin:40px 0 16px;font:600 1.9rem/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
-.titulo-filtro small{font-size:.6em;font-weight:500}
-.destaque-filtro{display:inline;padding:2px 12px;border-radius:8px;background:#FFF3B0;color:#0B1F33;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-:root[data-tema="escuro"] .destaque-filtro{background:rgba(255,210,0,.22);color:var(--texto)}
+/* ---------- Caixa do nome do filtro igual à do veículo ---------- */
+.titulo-filtro{margin:28px 0 18px;padding:16px 22px;background:var(--aviso-bg);border:1px solid var(--aviso-borda);border-left:6px solid var(--ambar);border-radius:16px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.12}
+.destaque-filtro{display:block;font-size:clamp(1.55rem,3vw,2.15rem);font-weight:600;color:var(--texto);background:none;padding:0;border-radius:0}
+.titulo-filtro small{display:block;margin-top:4px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.92rem;font-weight:500;color:var(--suave)}
+:root[data-tema="escuro"] .destaque-filtro{background:none;color:var(--texto)}
 </style>
 </head>
 <body>
@@ -626,7 +626,6 @@ MONTADORAS.forEach(function(m){
 
 /* Aplicação dos filtros: veículos que usam o mesmo filtro (mesmo tipo + mesmo código Tecfil) */
 function codVazio(c){ return !c || c === "-" || /^n[aã]o possui/i.test(String(c).trim()); }
-/* "PSL356 / PSL283" = dois filtros; "PSC498 (Mec) / PSC498/4 (Elet)" = código + rótulo entre parênteses */
 function partirCod(s){ return String(s).split(/\s+\/\s+/).map(function(x){ var m = x.match(/^(.*?)\s*\((.+)\)\s*$/); return m ? { cod:m[1].trim(), rot:m[2] } : { cod:x.trim(), rot:"" }; }).filter(function(p){ return p.cod; }); }
 var GRUPOS = {};
 VEICULOS.forEach(function(v){
@@ -706,7 +705,6 @@ function montarCards(){
   }).join("");
 }
 
-/* Filtros só do catálogo (nenhum veículo do guia usa): ganham página e busca mesmo assim */
 Object.keys(CATALOGO).forEach(function(k){
   var e = CATALOGO[k], t = e.tipo || "oleo";
   if(!GRUPOS[t+"|"+k]) GRUPOS[t+"|"+k] = { tipo:t, cod:e.cod, veic:[], codigos:{} };
@@ -940,7 +938,13 @@ function paginaFiltro(g){
 
 function corpoFiltro(g, resumo, titulo){
   var n = g.veic.length, h = "";
-  var tit = (resumo && titulo) ? '<div class="titulo-filtro"><span class="destaque-filtro">'+titulo+'</span></div>' : '';
+  var tit = "";
+  if(resumo && titulo){
+    var mRot = String(titulo).match(/^(.*?)(\s*<small>.*?<\/small>)\s*$/);
+    var principalTit = mRot ? mRot[1] : titulo;
+    var subTit = mRot ? mRot[2] : "";
+    tit = '<div class="titulo-filtro"><span class="destaque-filtro">'+principalTit+'</span>'+subTit+'</div>';
+  }
   var marcas = Object.keys(g.codigos).sort(function(a,b){
     var ia = ORDEM_FILTROS.indexOf(a), ib = ORDEM_FILTROS.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);

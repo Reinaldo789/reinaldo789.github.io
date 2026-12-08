@@ -158,8 +158,8 @@ a{color:inherit}
 .card:hover .mais{text-decoration:underline}
 .aviso{margin-top:28px;padding-top:16px;border-top:1px solid var(--linha);color:var(--suave);font-size:.88rem}
 
-/* ---------- Páginas internas ---------- */
-.trilha{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;font-size:.92rem;color:var(--suave)}
+/* ---------- Páginas internas e trilha fixa ---------- */
+.trilha{position:sticky;top:60px;z-index:24;display:flex;gap:8px;flex-wrap:wrap;margin:0 -44px 20px;padding:10px 44px;font-size:.92rem;color:var(--suave);background:var(--papel);border-bottom:1px solid var(--linha)}
 .trilha a{color:var(--ambar-txt);font-weight:500}
 .detalhe h1{font-size:clamp(2rem,4vw,3rem)}
 .detalhe .lead{margin:12px 0 28px;color:var(--suave);font-size:1.08rem;max-width:60ch}
@@ -210,7 +210,7 @@ a{color:inherit}
 .ico-filtro svg{width:20px;height:20px;stroke:currentColor}
 .tabela-filtros th:first-child,.tabela-filtros td:first-child{padding:11px 10px 11px 12px}
 .tabela-filtros tbody th .ico-filtro{display:grid}
-.abas-veic{position:sticky;top:76px;z-index:25;display:flex;align-items:center;gap:8px;margin:0 0 26px;padding:8px;background:var(--tinta);border-radius:16px;box-shadow:0 6px 18px rgba(0,51,114,.28);overflow-x:auto;scrollbar-width:thin}
+.abas-veic{position:sticky;top:104px;z-index:25;display:flex;align-items:center;gap:8px;margin:0 0 26px;padding:8px;background:var(--tinta);border-radius:16px;box-shadow:0 6px 18px rgba(0,51,114,.28);overflow-x:auto;scrollbar-width:thin}
 .abas-rotulo{flex:none;padding:0 6px 0 8px;color:#BFD3E6;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .abas-veic a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:.97rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
 .abas-veic a:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
@@ -230,6 +230,7 @@ a{color:inherit}
 .ficha-filtro h3,.nota-tec h3{font-size:1.1rem;margin:18px 0 8px}
 .ficha-filtro > h2 small{font-weight:500;color:var(--suave)}
 @media(max-width:900px){
+  .trilha{top:56px;margin:0 -14px 16px;padding:9px 14px}
   .abas-veic{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:45;margin:0;gap:0;border-radius:0;padding:0 0 env(safe-area-inset-bottom);background:var(--tinta);border-top:1px solid rgba(255,255,255,.18);box-shadow:0 -6px 18px rgba(0,0,0,.25);overflow:visible}
   .abas-veic a{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:9px 2px 8px;border:0;border-radius:0;background:transparent;color:#BFD3E6;font-size:.72rem;text-align:center}
   .abas-veic a[aria-current="page"]{background:#0E437A;color:#FFD200;box-shadow:inset 0 3px 0 #FFD200}
@@ -428,6 +429,7 @@ body{transition:background-color .25s,color .25s}
    DADOS: vêm de js/dados/*.js
    As montadoras do menu são montadas a partir do nome de cada veículo.
    ===================================================================== */
+var VERSAO_DADOS = "2026-12-07";
 var ARQUIVOS = [
   "caminhoes-daf.js","caminhoes-ford.js","caminhoes-iveco.js","caminhoes-mercedes.js",
   "caminhoes-scania.js","caminhoes-volkswagen.js","caminhoes-volvo.js",
@@ -436,7 +438,7 @@ var ARQUIVOS = [
   "vans-fiat.js","vans-ford.js","vans-iveco.js","vans-mercedes.js","vans-psa.js","vans-renault.js","vans-volkswagen-agrale.js"
 ];
 var banco = {}, falhas = [];
-var res = await Promise.allSettled(ARQUIVOS.map(function(a){ return import("./js/dados/"+a+"?v="+Date.now()); }));
+var res = await Promise.allSettled(ARQUIVOS.map(function(a){ return import("./js/dados/"+a+"?v="+encodeURIComponent(VERSAO_DADOS)); }));
 /* Junta qualquer objeto exportado por cada arquivo: o nome do export não importa. */
 res.forEach(function(r,i){
   var a = ARQUIVOS[i];
@@ -455,7 +457,7 @@ res.forEach(function(r,i){
 });
 /* Catálogo de filtros (opcional): especificações, conversões e aplicações por código Tecfil */
 var CATALOGO = {}, ARQ_CATALOGO = ["filtros-de-oleo.js","filtros-de-ar.js","filtros-de-combustivel.js"];
-var rcat = await Promise.allSettled(ARQ_CATALOGO.map(function(a){ return import("./js/dados/"+a+"?v="+Date.now()); }));
+var rcat = await Promise.allSettled(ARQ_CATALOGO.map(function(a){ return import("./js/dados/"+a+"?v="+encodeURIComponent(VERSAO_DADOS)); }));
 rcat.forEach(function(r,i){
   if(r.status !== "fulfilled"){ console.warn(ARQ_CATALOGO[i]+" não carregado:", r.reason && r.reason.message); return; }
   Object.keys(r.value).forEach(function(nome){
@@ -876,32 +878,32 @@ document.addEventListener("keydown", function(e){
 });
 
 /* =====================================================================
-   ROTAS: #/inicio  #/assunto/<id>  #/veiculo/<id>
+   ROTAS: #/inicio  #/assunto/<id>  #/veiculo/<id>  #/filtro/<tipo>/<cod>
    ===================================================================== */
 function rota(){
   var h = location.hash.replace(/^#\/?/, "");
   var partes = h.split("/"), tipo = partes[0], id = partes.slice(1).join("/");
   var inicio = $("vista-inicio"), det = $("vista-detalhe");
-  var rotaAtiva = "inicio";
+  var rotaAtiva = "inicio", tituloPag = "";
 
   if(tipo === "assunto"){
     var t = TOPICOS.filter(function(x){ return x.id === id; })[0];
-    if(t){ det.innerHTML = paginaAssunto(t); rotaAtiva = "assunto/"+id; }
+    if(t){ det.innerHTML = paginaAssunto(t); rotaAtiva = "assunto/"+id; tituloPag = t.titulo; }
   } else if(tipo === "veiculo"){
     var pv = id.split("/"), aba = "lub";
     if(pv.length > 1 && ABAS_VEIC.some(function(a){ return a.id === pv[1]; })) aba = pv[1];
     var v = VEICULOS.filter(function(x){ return x.id === pv[0]; })[0];
-    if(v){ det.innerHTML = paginaVeiculo(v, aba); rotaAtiva = "veiculo/"+v.id; }
+    if(v){ det.innerHTML = paginaVeiculo(v, aba); rotaAtiva = "veiculo/"+v.id; tituloPag = v.marca+" "+v.modelo; }
   } else if(tipo === "filtro"){
     var pf = id.split("/"), gf = GRUPOS[pf[0]+"|"+pf[1]];
-    if(gf){ det.innerHTML = paginaFiltro(gf); rotaAtiva = "filtro/"+id; }
+    if(gf){ det.innerHTML = paginaFiltro(gf); rotaAtiva = "filtro/"+id; tituloPag = gf.cod; }
   }
 
   var interna = rotaAtiva !== "inicio";
   inicio.hidden = interna; det.hidden = !interna;
   document.body.classList.toggle("tem-abas", interna && !!det.querySelector(".abas-veic"));
   $("conteudo").classList.toggle("inicio", !interna);
-  document.title = (interna ? det.querySelector("h1").textContent+" · " : "") + "Guia Técnico de Lubrificantes & Filtros";
+  document.title = (interna && tituloPag ? tituloPag+" · " : "") + "Guia Técnico de Lubrificantes & Filtros";
   marcarAtivo(rotaAtiva);
   window.scrollTo(0,0);
 }
@@ -933,11 +935,11 @@ function urlCatalogo(cod){
 function paginaFiltro(g){
   var rot = ROTULO_FILTRO[g.tipo] || g.tipo;
   return '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>/</span><span>'+esc(rot)+'</span><span>/</span><span>'+esc(g.cod)+'</span></nav>'+
-    '<header class="ficha-cab"><h1>'+esc(g.cod)+'</h1><p class="lead">'+esc(rot)+' Tecfil</p></header>'+corpoFiltro(g, false);
+    '<div class="titulo-filtro"><span class="destaque-filtro">'+esc(g.cod)+'</span><small>'+esc(rot)+' Tecfil</small></div>'+corpoFiltro(g, false);
 }
 
 function corpoFiltro(g, resumo, titulo){
-  var n = g.veic.length, h = "";
+  var h = "";
   var tit = "";
   if(resumo && titulo){
     var mRot = String(titulo).match(/^(.*?)(\s*<small>.*?<\/small>)\s*$/);
@@ -1083,7 +1085,6 @@ function abaCorreias(v){
 function paginaVeiculo(v, abaId){
   var d = v.dados || {}, aba = ABAS_VEIC.filter(function(a){ return a.id === abaId; })[0] || ABAS_VEIC[0];
   var h = '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>/</span><span>'+esc(v.marca)+'</span><span>/</span><span>'+esc(v.modelo)+'</span></nav>'+
-    '<header class="ficha-cab"><h1>'+esc(v.modelo)+'</h1><p class="lead">'+esc(v.marca)+'</p></header>'+
     '<nav class="abas-veic" aria-label="Seções do veículo">'+'<span class="abas-rotulo" aria-hidden="true">Consultar:</span>'+ABAS_VEIC.map(function(a){
       return '<a href="#/veiculo/'+v.id+(a.id === "lub" ? "" : "/"+a.id)+'"'+(a.id === aba.id ? ' aria-current="page"' : '')+'>'+svg(a.ic,"")+'<span class="aba-longa">'+esc(a.rot)+'</span><span class="aba-curta">'+esc(a.curto)+'</span></a>';
     }).join("")+'</nav>';

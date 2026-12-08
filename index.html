@@ -816,6 +816,21 @@ function ligarBusca(idCampo, idCaixa, grupo){
 ligarBusca("busca", "resultados", "veiculo");
 ligarBusca("busca-filtro", "resultados-filtro", "filtro");
 
+function limparPesquisa(){
+  ["busca", "busca-filtro"].forEach(function(id){
+    var el = $(id);
+    if(el) el.value = "";
+  });
+  ["resultados", "resultados-filtro"].forEach(function(id){
+    var box = $(id);
+    if(box){
+      box.innerHTML = "";
+      box.hidden = true;
+    }
+  });
+  document.dispatchEvent(new CustomEvent("resetar-dd"));
+}
+
 function criarDD(raiz, rotulo, aoEscolher){
   var btn = raiz.querySelector(".dd-btn"), txt = raiz.querySelector(".dd-txt"), lista = raiz.querySelector(".dd-lista");
   var itens = [], atual = -1, valor = "";
@@ -849,6 +864,16 @@ function criarDD(raiz, rotulo, aoEscolher){
   });
   document.addEventListener("click", function(e){ if(!raiz.contains(e.target)) fechar(false); });
   document.addEventListener("dd-abrir", function(e){ if(e.detail !== raiz) fechar(false); });
+  document.addEventListener("resetar-dd", function(){
+    valor = "";
+    txt.textContent = rotulo;
+    Array.prototype.forEach.call(lista.children, function(li){
+      li.setAttribute("aria-selected", "false");
+      li.classList.remove("ativo");
+    });
+    fechar(false);
+    if(rotulo === "Veículo") btn.disabled = true;
+  });
   return {
     definir: function(novos){
       itens = novos; valor = ""; txt.textContent = rotulo; lista.innerHTML = "";
@@ -903,6 +928,7 @@ function rota(){
 
   var interna = rotaAtiva !== "inicio";
   inicio.hidden = interna; det.hidden = !interna;
+  if(!interna) limparPesquisa();
   document.body.classList.toggle("tem-abas", interna && !!det.querySelector(".abas-veic"));
   $("conteudo").classList.toggle("inicio", !interna);
   document.title = (interna && tituloPag ? tituloPag+" · " : "") + "Guia Técnico de Lubrificantes & Filtros";
@@ -1100,8 +1126,14 @@ if(erroDados){
   $("erro-dados").textContent = "Alguns dados não carregaram ("+falhas.join(" | ")+"). Confira o arquivo indicado em js/dados; se abriu o site direto do disco, use o endereço publicado ou um servidor local.";
   $("erro-dados").hidden = false;
 }
+document.querySelector(".btn-home")?.addEventListener("click", limparPesquisa);
 montarCards();
 window.addEventListener("hashchange", rota);
+window.addEventListener("pageshow", function(){
+  if(location.hash.replace(/^#\/?/, "") === "" || location.hash === "#/inicio"){
+    limparPesquisa();
+  }
+});
 rota();
 </script>
 </body>

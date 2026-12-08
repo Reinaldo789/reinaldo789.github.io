@@ -158,8 +158,10 @@ a{color:inherit}
 .card:hover .mais{text-decoration:underline}
 .aviso{margin-top:28px;padding-top:16px;border-top:1px solid var(--linha);color:var(--suave);font-size:.88rem}
 
-/* ---------- Páginas internas e trilha fixa ---------- */
-.trilha{position:sticky;top:60px;z-index:24;display:flex;gap:8px;flex-wrap:wrap;margin:0 -44px 20px;padding:10px 44px;font-size:.92rem;color:var(--suave);background:var(--papel);border-bottom:1px solid var(--linha)}
+/* ---------- Páginas internas e faixa do veículo selecionado ---------- */
+.trilha{position:sticky;top:60px;z-index:24;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 -44px 20px;padding:10px 44px;font-size:.94rem;color:var(--texto);background:var(--papel);border-bottom:1px solid var(--linha)}
+.trilha strong{color:var(--ambar-txt);font-weight:700;flex:none}
+.trilha span:first-of-type{color:var(--suave);flex:none}
 .trilha a{color:var(--ambar-txt);font-weight:500}
 .detalhe h1{font-size:clamp(2rem,4vw,3rem)}
 .detalhe .lead{margin:12px 0 28px;color:var(--suave);font-size:1.08rem;max-width:60ch}
@@ -909,7 +911,7 @@ function rota(){
 }
 
 function paginaAssunto(t){
-  return '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>/</span><span>'+esc(t.titulo)+'</span></nav>'+
+  return '<nav class="trilha" aria-label="Assunto selecionado"><strong>'+esc(t.titulo)+'</strong><span>—</span><span>Guia de manutenção</span></nav>'+
     '<h1>'+esc(t.titulo)+'</h1><p class="lead">'+esc(t.resumo)+'</p>'+
     '<h2>O que conferir</h2><ul class="conferir">'+t.pontos.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join("")+'</ul>'+
     '<p class="nota">Valores e intervalos mudam de veículo para veículo. Abra a ficha do modelo no menu para ver o que está especificado para ele.</p>';
@@ -934,7 +936,7 @@ function urlCatalogo(cod){
 
 function paginaFiltro(g){
   var rot = ROTULO_FILTRO[g.tipo] || g.tipo;
-  return '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>/</span><span>'+esc(rot)+'</span><span>/</span><span>'+esc(g.cod)+'</span></nav>'+
+  return '<nav class="trilha" aria-label="Filtro selecionado"><strong>'+esc(g.cod)+'</strong><span>—</span><span>'+esc(rot)+'</span></nav>'+
     '<div class="titulo-filtro"><span class="destaque-filtro">'+esc(g.cod)+'</span><small>'+esc(rot)+' Tecfil</small></div>'+corpoFiltro(g, false);
 }
 
@@ -1084,7 +1086,7 @@ function abaCorreias(v){
 
 function paginaVeiculo(v, abaId){
   var d = v.dados || {}, aba = ABAS_VEIC.filter(function(a){ return a.id === abaId; })[0] || ABAS_VEIC[0];
-  var h = '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>/</span><span>'+esc(v.marca)+'</span><span>/</span><span>'+esc(v.modelo)+'</span></nav>'+
+  var h = '<nav class="trilha" aria-label="Veículo selecionado"><strong>'+esc(v.marca)+'</strong><span>—</span><span>'+esc(v.modelo)+'</span></nav>'+
     '<nav class="abas-veic" aria-label="Seções do veículo">'+'<span class="abas-rotulo" aria-hidden="true">Consultar:</span>'+ABAS_VEIC.map(function(a){
       return '<a href="#/veiculo/'+v.id+(a.id === "lub" ? "" : "/"+a.id)+'"'+(a.id === aba.id ? ' aria-current="page"' : '')+'>'+svg(a.ic,"")+'<span class="aba-longa">'+esc(a.rot)+'</span><span class="aba-curta">'+esc(a.curto)+'</span></a>';
     }).join("")+'</nav>';

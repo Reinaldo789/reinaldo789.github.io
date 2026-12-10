@@ -372,6 +372,10 @@ body{transition:background-color .25s,color .25s}
 .lista-modelos a{display:block;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-left:5px solid var(--ambar);border-radius:12px;text-decoration:none;font-weight:600}
 .lista-modelos a:hover{background:var(--aviso-bg)}
 @media(max-width:900px){.trilha{margin:0 0 12px;padding:0}.abas-veic{top:auto}}
+/* trilha: nomes longos quebram linha em vez de alargar a página */
+.trilha{min-width:0;max-width:100%}
+.trilha strong,.trilha a,.trilha span{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+.principal,.miolo,.detalhe{min-width:0;max-width:100%}
 .card-marca .logo,.cab-marca .logo{width:48px;height:48px}
 .card-marca .logo svg,.cab-marca .logo svg{width:48px;height:48px;border-radius:12px}
 .cab-marca{display:flex;align-items:center;gap:16px}
@@ -1183,7 +1187,7 @@ function abaLubrificantes(d){
   }
   if(d.notas){
     h += '<aside class="notas-tec"><h2>Notas técnicas e condições de uso</h2><ul>'+Object.keys(d.notas).map(function(n){
-      return '<li><strong>['+esc(n)+']</strong> '+esc(d.notas[n])+'</li>';
+      return '<li><strong>['+esc(n)+']</strong> '+esc(d.notas[n]).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")+'</li>';
     }).join("")+'</ul></aside>';
   }
   return h || construcao("Os lubrificantes deste veículo ainda não foram cadastrados.");

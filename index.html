@@ -376,6 +376,40 @@ body{transition:background-color .25s,color .25s}
 .card-marca .logo svg,.cab-marca .logo svg{width:48px;height:48px;border-radius:12px}
 .cab-marca{display:flex;align-items:center;gap:16px}
 .topo-in{justify-content:space-between}
+/* ---------- Menu em tela cheia (acordeão em caixas) ---------- */
+.btn-menu{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font:700 .94rem "IBM Plex Sans",sans-serif;cursor:pointer;transition:background-color .15s}
+.btn-menu:hover{background:rgba(255,255,255,.22)}
+.btn-menu svg{width:20px;height:20px;stroke:currentColor}
+.mn{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:var(--papel);color:var(--texto)}
+.mn[hidden]{display:none}
+body.mn-aberto{overflow:hidden}
+.mn-topo{flex:none;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:linear-gradient(135deg,#0E437A,#003772);color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}
+.mn-home{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:#fff;font:700 1.3rem "IBM Plex Sans",sans-serif;text-decoration:none}
+.mn-home svg{width:28px;height:28px;flex:none}
+.mn-ic{flex:none;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.mn-ic svg{width:24px;height:24px}
+.mn-fechar{flex:none;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:16px;background:rgba(255,255,255,.22);color:#fff;font:700 1.02rem "IBM Plex Sans",sans-serif;cursor:pointer}
+.mn-fechar svg{width:20px;height:20px}
+.mn-ic:hover,.mn-fechar:hover{background:rgba(255,255,255,.32)}
+.mn-corpo{flex:1;overflow-y:auto;padding:16px 16px 40px;display:grid;gap:12px;align-content:start}
+.mn-item{background:var(--cartao);border:1px solid var(--linha);border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(11,31,51,.06);transition:border-color .2s}
+.mn-item.aberto{border-color:var(--ambar)}
+.mn-cab{width:100%;display:flex;align-items:center;gap:14px;padding:20px 18px;border:0;background:none;color:var(--texto);font:700 1.2rem "IBM Plex Sans",sans-serif;text-align:left;cursor:pointer}
+.mn-cab .nome{flex:1;min-width:0}
+.mn-cab .qtd{flex:none;padding:2px 10px;border-radius:99px;background:var(--papel);color:var(--suave);font-size:.82rem;font-weight:600}
+.mn-cab .logo,.mn-cab .logo svg{width:36px;height:36px;flex:none}
+.mn-cab .logo svg{border-radius:10px}
+.mn-cab .ic{width:30px;height:30px;flex:none;stroke:var(--ambar-forte)}
+.mn-cab .seta{width:22px;height:22px;flex:none;stroke:currentColor;transition:transform .2s}
+.mn-cab[aria-expanded="true"] .seta{transform:rotate(180deg)}
+.mn-painel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.mn-item.aberto .mn-painel{grid-template-rows:1fr}
+.mn-painel>ul{overflow:hidden;list-style:none;margin:0;padding:0 14px;visibility:hidden}
+.mn-item.aberto .mn-painel>ul{visibility:visible;padding:0 14px 14px}
+.mn-painel a{display:block;padding:13px 14px;border-radius:12px;color:var(--texto);text-decoration:none;font-weight:500}
+.mn-painel a:hover,.mn-painel a:focus-visible{background:var(--aviso-bg)}
+.mn-painel a.todos{color:var(--ambar-txt);font-weight:700}
+@media(min-width:900px){.mn-corpo{max-width:760px;width:100%;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -385,6 +419,7 @@ body{transition:background-color .25s,color .25s}
   <header class="topo">
     <div class="topo-in">
       <a class="btn-home" href="#/inicio" data-rota="inicio" aria-label="Home: ir para o início"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <button type="button" class="btn-menu" id="abrir-menu" aria-haspopup="dialog" aria-controls="menu-tela"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
       <nav class="topo-acoes" aria-label="Atalhos">
         <div class="tema" role="group" aria-label="Aparência do site">
       <button type="button" data-tema-btn="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
@@ -447,6 +482,15 @@ body{transition:background-color .25s,color .25s}
   </main>
   <footer class="rodape-site"><p>Confirme sempre com o manual do fabricante antes de executar a manutenção.</p></footer>
   <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Início da página</span></button>
+</div>
+
+<div class="mn" id="menu-tela" role="dialog" aria-modal="true" aria-label="Menu do guia" hidden>
+  <div class="mn-topo">
+    <a class="mn-home" href="#/inicio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg>Início</a>
+    <button type="button" class="mn-ic" id="mn-tema" aria-label="Alternar claro/escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button type="button" class="mn-fechar" id="mn-fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Fechar Menu</button>
+  </div>
+  <div class="mn-corpo" id="mn-corpo"></div>
 </div>
 
 <script>
@@ -1191,6 +1235,40 @@ if(erroDados){
   $("erro-dados").hidden = false;
 }
 document.querySelector(".btn-home")?.addEventListener("click", limparPesquisa);
+
+/* ---------- Menu em tela cheia ---------- */
+(function(){
+  var tela = $("menu-tela"), corpo = $("mn-corpo");
+  var seta = '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  function item(icone, nome, qtd, links){
+    return '<section class="mn-item"><button type="button" class="mn-cab" aria-expanded="false">'+icone+'<span class="nome">'+esc(nome)+'</span>'+(qtd ? '<span class="qtd">'+qtd+'</span>' : '')+seta+'</button>'+
+      '<div class="mn-painel"><ul>'+links.map(function(l){ return '<li><a'+(l.todos ? ' class="todos"' : '')+' href="'+l.href+'">'+esc(l.rot)+'</a></li>'; }).join("")+'</ul></div></section>';
+  }
+  corpo.innerHTML = MONTADORAS.map(function(m){
+    var links = [{ href:"#/marca/"+m.id, rot:"Ver todos os modelos", todos:true }].concat(m.veiculos.map(function(v){ return { href:"#/veiculo/"+v.id, rot:v.modelo }; }));
+    return item(logo(m.nome), m.nome, m.veiculos.length, links);
+  }).join("") + item(svg("gota","ic"), "Manutenção por assunto", TOPICOS.length, TOPICOS.map(function(t){ return { href:"#/assunto/"+t.id, rot:t.titulo }; }));
+  function abrir(){ tela.hidden = false; document.body.classList.add("mn-aberto"); $("mn-fechar").focus(); }
+  function fechar(){ if(tela.hidden) return; tela.hidden = true; document.body.classList.remove("mn-aberto"); $("abrir-menu").focus({ preventScroll:true }); }
+  $("abrir-menu").addEventListener("click", abrir);
+  $("mn-fechar").addEventListener("click", fechar);
+  $("mn-tema").addEventListener("click", function(){
+    var novo = document.documentElement.getAttribute("data-tema") === "escuro" ? "claro" : "escuro";
+    var b = document.querySelector('[data-tema-btn="'+novo+'"]'); if(b) b.click();
+  });
+  corpo.addEventListener("click", function(e){
+    var cab = e.target.closest(".mn-cab");
+    if(cab){
+      var it = cab.parentNode, abrindo = !it.classList.contains("aberto");
+      Array.prototype.forEach.call(corpo.querySelectorAll(".mn-item"), function(x){ x.classList.remove("aberto"); x.querySelector(".mn-cab").setAttribute("aria-expanded", "false"); });
+      if(abrindo){ it.classList.add("aberto"); cab.setAttribute("aria-expanded", "true"); setTimeout(function(){ it.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 230); }
+      return;
+    }
+    if(e.target.closest("a")) fechar();
+  });
+  tela.querySelector(".mn-home").addEventListener("click", function(){ fechar(); limparPesquisa(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") fechar(); });
+})();
 montarCards();
 window.addEventListener("hashchange", rota);
 window.addEventListener("pageshow", function(){

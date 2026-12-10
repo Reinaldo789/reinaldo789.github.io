@@ -15,7 +15,9 @@ export const caminhoesFord = {
       ar: 'ARS9839',
       arSecundario: 'ASR839',
       combustivel: 'PSC75',
-      sedimentador: 'PSD470/1 / PSD960/1'
+      sedimentador: {
+        familia_PSD960: { tecfil: 'PSD960/1', authomix: 'FCO0960', mann: 'WK 1060/4', mahle: 'KC 507D', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' }
+      }
     }
   },
 
@@ -35,7 +37,10 @@ export const caminhoesFord = {
       ar: 'ARS9839',
       arSecundario: 'ASR839',
       combustivel: 'PSC75 / PSC76',
-      sedimentador: { tecfil: 'PSD470/1 / PSD920/1', authomix: 'FSE4701', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS470/1' }
+      sedimentador: {
+        familia_PSD470_comCopo: { tecfil: 'PSD470/1', authomix: 'FSE4701', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS470/1' },
+        familia_PSD920_blindado: { tecfil: 'PSD920/1', authomix: 'FCO0920', mann: 'WK 1060/3', mahle: 'KC 276D', wega: 'FCD-2204', fram: 'PS10265', vox: 'FBS920/1' }
+      }
     }
   },
 
@@ -55,7 +60,10 @@ export const caminhoesFord = {
       ar: { tecfil: 'AP9834 / ARS9834', authomix: 'FAR9834', mann: 'C 27 830', mahle: 'LX 965', wega: 'WAP-180', fram: 'CA5626PU', vox: 'HD9834' },
       arSecundario: 'ASR834',
       combustivel: 'PSC410 / PSC72',
-      sedimentador: { tecfil: 'PSD420 / PSD920/1', authomix: 'FCO0920', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS420' }
+      sedimentador: {
+        familia_PSD420_antigo: { tecfil: 'PSD420', authomix: 'FSE420', mann: 'WK 1040', mahle: 'KC 83', wega: 'FCD-2040', fram: 'PS7171', vox: 'FBS420' },
+        familia_PSD470_comCopo: { tecfil: 'PSD470/1', authomix: 'FSE4701', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS470/1' }
+      }
     }
   },
 
@@ -68,14 +76,17 @@ export const caminhoesFord = {
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '28,0 L a 32,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 20.000 km. Misto/Urbano: 15.000 km. Severo (obra / fora de estrada / militar): 7.500 km ou 250 horas. Máximo: 12 meses."
+      1: "Rodoviário: 20.000 km. Misto/Urbano: 15.000 km. Severo (obra / fora de estrada / militar): 7.500 km ou 250 horas. Máximo: 12 meses. Caixa de ar varia conforme chassi/ano (ARS5376/ASR376 ou ARS9839/ASR839)."
     },
     filtros: {
       oleo: 'PSL283',
-      ar: 'ARS5376',
-      arSecundario: 'ASR376',
+      ar: 'ARS5376 / ARS9839',
+      arSecundario: 'ASR376 / ASR839',
       combustivel: 'PSC75',
-      sedimentador: { tecfil: 'PSD960/1 / PSD920/1', authomix: 'FCO0960', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' }
+      sedimentador: {
+        familia_PSD960: { tecfil: 'PSD960/1', authomix: 'FCO0960', mann: 'WK 1060/4', mahle: 'KC 507D', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' },
+        familia_PSD920_blindado: { tecfil: 'PSD920/1', authomix: 'FCO0920', mann: 'WK 1060/3', mahle: 'KC 276D', wega: 'FCD-2204', fram: 'PS10265', vox: 'FBS920/1' }
+      }
     }
   },
 
@@ -95,7 +106,10 @@ export const caminhoesFord = {
       ar: 'ARS9842',
       arSecundario: 'ASR842',
       combustivel: 'PSC75 / PSC76',
-      sedimentador: 'PSD980 / PSD490'
+      sedimentador: {
+        familia_PSD960_medios: { tecfil: 'PSD960/1', authomix: 'FCO0960', mann: 'WK 1060/4', mahle: 'KC 507D', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' },
+        familia_PSD980_pesados: { tecfil: 'PSD980', authomix: 'FCO0980', mann: 'WK 1080/7', mahle: 'KC 508D', wega: 'FCD-2215', fram: 'PS11234', vox: 'FBS980' }
+      }
     }
   },
 
@@ -115,7 +129,9 @@ export const caminhoesFord = {
       ar: 'ARS9845',
       arSecundario: 'ASR845',
       combustivel: 'PSC355',
-      sedimentador: 'PSD985'
+      sedimentador: {
+        familia_PSD985: { tecfil: 'PSD985', mann: 'WK 11 001', mahle: 'KC 511D', wega: 'FCD-2218', vox: 'FBS985' }
+      }
     }
   }
 };

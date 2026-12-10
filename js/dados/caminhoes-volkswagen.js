@@ -117,8 +117,8 @@ export const caminhoesVW = {
     }
   },
 
-  'Volkswagen Delivery / Constellation (Motor MAN D0834 - 4.6L / 4 cil. - Euro V / Euro VI)': {
-    usaArla32: true,
+  'Volkswagen Delivery / Worker / Constellation (Motor MAN D0834 - 4.6L / 4 cil. - Euro V)': {
+    usaArla32: false,
     sistemas: [
       { sistema: 'Motor (MAN D0834 - 4.6L / 4 cil)', especificacao: 'SAE 10W-40 Semissintético ou 15W-40 (Norma MAN 3275 / MB 228.31 - Low SAPS)', capacidade: '16,5 L (com filtro)', intervalo: '30.000 km (conforme aplicação)' },
       { sistema: 'Câmbio Manual / Automatizado V-Tronic', especificacao: 'Óleo Sintético para transmissões ZF / Eaton homologado', capacidade: '8,0 L a 12,0 L', intervalo: '80.000 km' },
@@ -126,19 +126,19 @@ export const caminhoesVW = {
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico MAN / Long Life (50/50)', capacidade: '30,0 L a 42,0 L', intervalo: '2 anos ou 120.000 km' }
     ],
     notas: {
-      1: "Motores MAN D08 utilizam sistema EGR refrigerado ou SCR dependendo do ano/modelo, exigindo rigorosamente o uso de óleos com especificação Low SAPS para evitar obstrução do sistema de escape."
+      1: "Motores MAN D0834 Euro V (ex.: Delivery 8.160, 9.160, 10.160; Worker/Constellation 13.190, 15.190, 17.190, 17.230) utilizam sistema EGR refrigerado sem ARLA 32. Exige rigorosamente óleo Low SAPS para evitar obstrução do sistema de escape."
     },
     filtros: {
       oleo: 'PEL807 / PEL1998',
       ar: 'ARS5139 / ARL8892',
       arSecundario: 'ASR139',
-      combustivel: 'PEC3023',
+      combustivel: 'PEC3023 / PEC3014',
       sedimentador: 'PSD470/1 / PSD960'
     }
   },
 
-  'Volkswagen Delivery / Constellation (Motor MAN D0836 - 6.9L / 6 cil. - Euro V / Euro VI)': {
-    usaArla32: true,
+  'Volkswagen Constellation / Worker (Motor MAN D0836 - 6.9L / 6 cil. - Euro V / Euro VI)': {
+    usaArla32: false,
     sistemas: [
       { sistema: 'Motor (MAN D0836 - 6.9L / 6 cil)', especificacao: 'SAE 10W-40 Semissintético ou 15W-40 (Norma MAN 3275 / MB 228.31 - Low SAPS)', capacidade: '27,5 L (com filtro)', intervalo: '30.000 km (conforme aplicação)' },
       { sistema: 'Câmbio Manual / Automatizado V-Tronic', especificacao: 'Óleo Sintético para transmissões ZF / Eaton homologado', capacidade: '8,0 L a 12,0 L', intervalo: '80.000 km' },
@@ -146,14 +146,14 @@ export const caminhoesVW = {
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico MAN / Long Life (50/50)', capacidade: '30,0 L a 42,0 L', intervalo: '2 anos ou 120.000 km' }
     ],
     notas: {
-      1: "Motores MAN D08 utilizam sistema EGR refrigerado ou SCR dependendo do ano/modelo, exigindo rigorosamente o uso de óleos com especificação Low SAPS para evitar obstrução do sistema de escape."
+      1: "Motores MAN D0836 Euro V (ex.: 17.280, 24.280, 26.280, 31.280) utilizam sistema EGR refrigerado sem ARLA 32; versões Euro VI utilizam sistema SCR com ARLA 32. Exige rigorosamente óleo Low SAPS para evitar obstrução do sistema de pós-tratamento."
     },
     filtros: {
-      oleo: 'PEL807 / PEL1998 / WEGA WOE-473',
+      oleo: 'PEL2011 / PEL1998 (WEGA WOE-473)',
       ar: 'ARS5139 / ARL8892',
       arSecundario: 'ASR139',
-      combustivel: 'PEC3023',
-      sedimentador: 'PSD470/1 / PSD960 / WEGA FCD-0952'
+      combustivel: 'PEC3014 (WEGA FCD-0952)',
+      sedimentador: 'PSD490/1 / PSD980/6 (MAHLE KC 637/1)'
     }
   }
 };

@@ -1,14 +1,14 @@
 export const caminhoesFord = {
-  'Ford Cargo 816 / 1119 (Leves e Médios - Euro 5)': {
+  'Ford Cargo 816 (Leve - Euro 5)': {
     usaArla32: true,
     sistemas: [
-      { sistema: 'Motor (Cummins ISF 3.8 / ISB 4.5 - SCR)', especificacao: 'SAE 15W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '11,0 L a 13,0 L', intervalo: 'Ver nota [1]' },
-      { sistema: 'Câmbio Manual (Eaton FSO-4505 / FSO-4405)', especificacao: 'SAE 75W-90 API GL-4', capacidade: '3,8 L', intervalo: '40.000 km' },
+      { sistema: 'Motor (Cummins ISF 3.8 - SCR)', especificacao: 'SAE 15W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '11,0 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Câmbio Manual (Eaton FSO-4505)', especificacao: 'SAE 75W-90 API GL-4', capacidade: '3,8 L', intervalo: '40.000 km' },
       { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '4,5 L', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '18,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32)."
+      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32). Capacidade de óleo com filtro: 11,0 L."
     },
     filtros: {
       oleo: 'PSL283',
@@ -21,22 +21,90 @@ export const caminhoesFord = {
     }
   },
 
-  'Ford Cargo 1317 / 1517 / 1722 / 2422 / 2622 (Euro 3)': {
+  'Ford Cargo 1119 (Médio - Euro 5)': {
+    usaArla32: true,
+    sistemas: [
+      { sistema: 'Motor (Cummins ISB 4.5 - SCR)', especificacao: 'SAE 15W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '13,0 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Câmbio Manual (Eaton FSO-4405)', especificacao: 'SAE 75W-90 API GL-4', capacidade: '3,8 L', intervalo: '40.000 km' },
+      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '4,5 L', intervalo: '60.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '18,0 L', intervalo: '2 anos' }
+    ],
+    notas: {
+      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32). Capacidade de óleo com filtro: 13,0 L."
+    },
+    filtros: {
+      oleo: 'PSL283',
+      ar: 'ARS9839',
+      arSecundario: 'ASR839',
+      combustivel: 'PSC75',
+      sedimentador: {
+        familia_PSD960: { tecfil: 'PSD960/1', authomix: 'FCO0960', mann: 'WK 1060/4', mahle: 'KC 507D', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' }
+      }
+    }
+  },
+
+  'Ford Cargo 1317e (Médio - Cummins ISBe 3.9 4 cil. - Euro 3)': {
     usaArla32: false,
     sistemas: [
-      { sistema: 'Motor (Cummins ISBe 3.9/5.9 / Série C 8.3)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '14,0 L a 20,0 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Motor (Cummins ISBe 3.9 - 4 cilindros)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '14,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4', capacidade: '7,0 L a 9,0 L', intervalo: '60.000 km' },
       { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 18,0 L', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico (50/50)', capacidade: '26,0 L a 30,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Modelos ISBe (1317e/1517e) usam filtro de óleo PSL283; modelos Série C 8.3 (1722e/2422e/2622e) usam PSL909."
+      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Motor Cummins ISBe 3.9 (4 cilindros): 14,0 L com filtro."
     },
     filtros: {
-      oleo: 'PSL283 / PSL909',
+      oleo: 'PSL283',
       ar: 'ARS9839',
       arSecundario: 'ASR839',
-      combustivel: 'PSC75 / PSC76',
+      combustivel: 'PSC75',
+      sedimentador: {
+        familia_PSD470_comCopo: { tecfil: 'PSD470/1', authomix: 'FSE4701', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS470/1' },
+        familia_PSD920_blindado: { tecfil: 'PSD920/1', authomix: 'FCO0920', mann: 'WK 1060/3', mahle: 'KC 276D', wega: 'FCD-2204', fram: 'PS10265', vox: 'FBS920/1' }
+      }
+    }
+  },
+
+  'Ford Cargo 1517e (Médio - Cummins ISBe 5.9 6 cil. - Euro 3)': {
+    usaArla32: false,
+    sistemas: [
+      { sistema: 'Motor (Cummins ISBe 5.9 - 6 cilindros)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '19,5 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4', capacidade: '7,0 L a 9,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 18,0 L', intervalo: '60.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico (50/50)', capacidade: '26,0 L a 30,0 L', intervalo: '2 anos' }
+    ],
+    notas: {
+      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Motor Cummins ISBe 5.9 (6 cilindros): 19,5 L com filtro."
+    },
+    filtros: {
+      oleo: 'PSL283',
+      ar: 'ARS9839',
+      arSecundario: 'ASR839',
+      combustivel: 'PSC75',
+      sedimentador: {
+        familia_PSD470_comCopo: { tecfil: 'PSD470/1', authomix: 'FSE4701', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS470/1' },
+        familia_PSD920_blindado: { tecfil: 'PSD920/1', authomix: 'FCO0920', mann: 'WK 1060/3', mahle: 'KC 276D', wega: 'FCD-2204', fram: 'PS10265', vox: 'FBS920/1' }
+      }
+    }
+  },
+
+  'Ford Cargo 1722 / 2422 / 2622 (Pesado - Série C 8.3 - Euro 3)': {
+    usaArla32: false,
+    sistemas: [
+      { sistema: 'Motor (Cummins Série C 8.3)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '23,8 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4', capacidade: '7,0 L a 9,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 18,0 L', intervalo: '60.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico (50/50)', capacidade: '26,0 L a 30,0 L', intervalo: '2 anos' }
+    ],
+    notas: {
+      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses."
+    },
+    filtros: {
+      oleo: 'PSL909',
+      ar: 'ARS9839',
+      arSecundario: 'ASR839',
+      combustivel: 'PSC76',
       sedimentador: {
         familia_PSD470_comCopo: { tecfil: 'PSD470/1', authomix: 'FSE4701', mann: 'WK 1060/1', mahle: 'KC 126', wega: 'FCD-2203', fram: 'PS8048', vox: 'FBS470/1' },
         familia_PSD920_blindado: { tecfil: 'PSD920/1', authomix: 'FCO0920', mann: 'WK 1060/3', mahle: 'KC 276D', wega: 'FCD-2204', fram: 'PS10265', vox: 'FBS920/1' }
@@ -47,13 +115,13 @@ export const caminhoesFord = {
   'Ford Cargo 1622 / 2425 / 2630 / 4030 (Série C - Mecânico)': {
     usaArla32: false,
     sistemas: [
-      { sistema: 'Motor (Cummins 6CT / 6CTAA 8.3)', especificacao: 'SAE 15W-40 API CI-4 / CH-4', capacidade: '20,0 L a 24,0 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Motor (Cummins 6CT / 6CTAA 8.3)', especificacao: 'SAE 15W-40 API CI-4 / CH-4', capacidade: '20,0 L (cárter padrão) | 23,8 L (cárter fundo)', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton RT-8908LL / FS-6306)', especificacao: 'SAE 80W-90 API GL-4 (ou SAE 50)', capacidade: '9,0 L a 13,0 L', intervalo: '60.000 km' },
       { sistema: 'Diferencial (Tração 4x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '14,0 L a 22,0 L', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '30,0 L a 34,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 15.000 km. Misto/Severo (terra / obra / canavieiro): 7.500 km ou 250 horas. Máximo: 12 meses."
+      1: "Rodoviário: 15.000 km. Misto/Severo (terra / obra / canavieiro): 7.500 km ou 250 horas. Máximo: 12 meses. Capacidade varia conforme o modelo de cárter (20,0 L ou 23,8 L com filtro)."
     },
     filtros: {
       oleo: 'PSL280 / PSL900',
@@ -90,24 +158,45 @@ export const caminhoesFord = {
     }
   },
 
-  'Ford Cargo 1723 / 2423 / 2429 / 2629 / 3131 (Euro 5)': {
+  'Ford Cargo 1723 / 2423 / 2429 / 2629 (Euro 5 - Cummins ISB 6.7)': {
     usaArla32: true,
     sistemas: [
-      { sistema: 'Motor (Cummins ISB 6.7 / ISL 8.9 - SCR)', especificacao: 'SAE 15W-40 / 10W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '20,0 L (ISB 6.7) | 28,0 L (ISL 8.9)', intervalo: 'Ver nota [1]' },
+      { sistema: 'Motor (Cummins ISB 6.7 - SCR)', especificacao: 'SAE 15W-40 / 10W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '20,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual / Eaton', especificacao: 'SAE 80W-90 API GL-4', capacidade: '9,5 L a 13,0 L', intervalo: '60.000 km' },
       { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '15,0 L a 22,0 L', intervalo: '40.000 km - 60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '32,0 L a 38,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses. Modelos ISB 6.7 (1723/2423/2429/2629) usam filtro de óleo PSL283 e combustível PSC75; modelos pesados ISL 8.9 (3131/1933) usam óleo PSL909 e combustível PSC76."
+      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses."
     },
     filtros: {
-      oleo: 'PSL283 / PSL909',
+      oleo: 'PSL283',
       ar: 'ARS9842',
       arSecundario: 'ASR842',
-      combustivel: 'PSC75 / PSC76',
+      combustivel: 'PSC75',
       sedimentador: {
-        familia_PSD960_medios: { tecfil: 'PSD960/1', authomix: 'FCO0960', mann: 'WK 1060/4', mahle: 'KC 507D', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' },
+        familia_PSD960_medios: { tecfil: 'PSD960/1', authomix: 'FCO0960', mann: 'WK 1060/4', mahle: 'KC 507D', wega: 'FCD-2214', fram: 'PS10756', vox: 'FBS960/1' }
+      }
+    }
+  },
+
+  'Ford Cargo 3131 / 1933 (Euro 5 - Cummins ISL 8.9)': {
+    usaArla32: true,
+    sistemas: [
+      { sistema: 'Motor (Cummins ISL 8.9 - SCR)', especificacao: 'SAE 15W-40 / 10W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '28,0 L', intervalo: 'Ver nota [1]' },
+      { sistema: 'Câmbio Manual / Eaton', especificacao: 'SAE 80W-90 API GL-4', capacidade: '9,5 L a 13,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '15,0 L a 22,0 L', intervalo: '40.000 km - 60.000 km' },
+      { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '32,0 L a 38,0 L', intervalo: '2 anos' }
+    ],
+    notas: {
+      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses."
+    },
+    filtros: {
+      oleo: 'PSL909',
+      ar: 'ARS9842',
+      arSecundario: 'ASR842',
+      combustivel: 'PSC76',
+      sedimentador: {
         familia_PSD980_pesados: { tecfil: 'PSD980', authomix: 'FCO0980', mann: 'WK 1080/7', mahle: 'KC 508D', wega: 'FCD-2215', fram: 'PS11234', vox: 'FBS980' }
       }
     }

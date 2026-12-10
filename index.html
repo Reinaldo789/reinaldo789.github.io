@@ -461,15 +461,9 @@ body.mn-aberto{overflow:hidden}
               <div class="resultados" id="resultados-filtro" aria-live="polite" hidden></div>
             </div>
           </div>
-          <p class="bp-dica">Código de qualquer marca (Tecfil, Mann, Mahle, Wega…) abre a ficha do filtro. Ou escolha a montadora nas caixas abaixo e depois o veículo.</p>
+          <p class="bp-dica">Código de qualquer marca (Tecfil, Mann, Mahle, Wega…) abre a ficha do filtro. Para ver lubrificantes e filtros, abra o Menu e escolha a montadora e o veículo.</p>
         </div>
         <p class="nota" id="erro-dados" hidden>Não foi possível carregar os dados dos veículos (js/dados). Abra o site pelo endereço publicado ou por um servidor local: módulos JavaScript não carregam quando o arquivo é aberto direto do disco.</p>
-      </section>
-
-      <section class="secao" aria-labelledby="t-marcas">
-        <h2 id="t-marcas">Montadoras</h2>
-        <p>Escolha a montadora e depois o veículo.</p>
-        <div class="cards" id="cards-marcas"></div>
       </section>
 
       <section class="secao" aria-labelledby="t-assuntos">
@@ -785,11 +779,6 @@ function marcarAtivo(rota){
    ===================================================================== */
 function montarCards(){
   $("principal").innerHTML = "";
-  $("cards-marcas").innerHTML = MONTADORAS.map(function(m){
-    return '<a class="card card-marca" href="#/marca/'+m.id+'">'+logo(m.nome)+
-      '<h3>'+esc(m.nome)+'</h3><p>'+m.veiculos.length+(m.veiculos.length === 1 ? ' veículo' : ' veículos')+'</p>'+
-      '<span class="mais">Ver veículos</span></a>';
-  }).join("");
   $("cards").innerHTML = TOPICOS.map(function(t){
     return '<a class="card" href="#/assunto/'+t.id+'">'+
       '<span class="ico">'+svg(t.icone)+'</span>'+

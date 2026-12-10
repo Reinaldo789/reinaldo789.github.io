@@ -4,11 +4,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISF 3.8 - SCR)', especificacao: 'SAE 15W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '11,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton FSO-4505)', especificacao: 'SAE 75W-90 API GL-4', capacidade: '3,8 L', intervalo: '40.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '4,5 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Eixo traseiro simples)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '4,5 L (confirmar na plaqueta do eixo)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '18,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32). Capacidade de óleo com filtro: 11,0 L."
+      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32). Óleo do motor com filtro: 11,0 L. Diferencial traseiro simples: referência em torno de 4,5 L (conferir na plaqueta do eixo e completar até a borda do bujão)."
     },
     filtros: {
       oleo: 'PSL283',
@@ -26,11 +26,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISB 4.5 - SCR)', especificacao: 'SAE 15W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '13,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton FSO-4405)', especificacao: 'SAE 75W-90 API GL-4', capacidade: '3,8 L', intervalo: '40.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '4,5 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Eixo traseiro simples)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '4,5 L (confirmar na plaqueta do eixo)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '18,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32). Capacidade de óleo com filtro: 13,0 L."
+      1: "Rodoviário: 20.000 km. Urbano severo (entregas): 10.000 km ou 250 horas. Máximo: 12 meses. Sistema Euro 5 com pós-tratamento SCR (exige Arla 32). Óleo do motor com filtro: 13,0 L. Diferencial traseiro simples: referência em torno de 4,5 L (conferir na plaqueta do eixo e completar até a borda do bujão)."
     },
     filtros: {
       oleo: 'PSL283',
@@ -48,11 +48,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISBe 3.9 - 4 cilindros)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '14,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4', capacidade: '7,0 L a 9,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 18,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Eixo traseiro simples)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L (confirmar na plaqueta do eixo)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico (50/50)', capacidade: '26,0 L a 30,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Motor Cummins ISBe 3.9 (4 cilindros): 14,0 L com filtro."
+      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Motor Cummins ISBe 3.9 (4 cilindros): 14,0 L com filtro. Diferencial traseiro simples: referência em torno de 12,0 L (conferir na plaqueta do eixo e completar até a borda do bujão)."
     },
     filtros: {
       oleo: 'PSL283',
@@ -71,11 +71,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISBe 5.9 - 6 cilindros)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '19,5 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4', capacidade: '7,0 L a 9,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 18,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Eixo traseiro simples)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L (confirmar na plaqueta do eixo)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico (50/50)', capacidade: '26,0 L a 30,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Motor Cummins ISBe 5.9 (6 cilindros): 19,5 L com filtro."
+      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Motor Cummins ISBe 5.9 (6 cilindros): 19,5 L com filtro. Diferencial traseiro simples: referência em torno de 12,0 L (conferir na plaqueta do eixo e completar até a borda do bujão)."
     },
     filtros: {
       oleo: 'PSL283',
@@ -94,11 +94,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins Série C 8.3)', especificacao: 'SAE 15W-40 API CI-4', capacidade: '23,8 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton / ZF)', especificacao: 'SAE 80W-90 API GL-4', capacidade: '7,0 L a 9,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '12,0 L a 18,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Tração 4x2 / 6x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '14,0 L (4x2) | 22,0 L (6x2/6x4 - confirmar na plaqueta)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico (50/50)', capacidade: '26,0 L a 30,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses."
+      1: "Rodoviário: 15.000 km. Urbano/Misto: 10.000 km. Severo (terra/obra): 7.500 km ou 250 horas. Máximo: 12 meses. Diferencial: cerca de 14,0 L no eixo simples (4x2) e até 22,0 L no conjunto com tração/duplo eixo (conferir na plaqueta)."
     },
     filtros: {
       oleo: 'PSL909',
@@ -117,11 +117,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins 6CT / 6CTAA 8.3)', especificacao: 'SAE 15W-40 API CI-4 / CH-4', capacidade: '20,0 L (cárter padrão) | 23,8 L (cárter fundo)', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton RT-8908LL / FS-6306)', especificacao: 'SAE 80W-90 API GL-4 (ou SAE 50)', capacidade: '9,0 L a 13,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial (Tração 4x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '14,0 L a 22,0 L', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Tração 4x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '14,0 L (4x2) | 22,0 L (6x4 - confirmar na plaqueta)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '30,0 L a 34,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 15.000 km. Misto/Severo (terra / obra / canavieiro): 7.500 km ou 250 horas. Máximo: 12 meses. Capacidade varia conforme o modelo de cárter (20,0 L ou 23,8 L com filtro)."
+      1: "Rodoviário: 15.000 km. Misto/Severo (terra / obra / canavieiro): 7.500 km ou 250 horas. Máximo: 12 meses. Óleo do motor varia conforme cárter (20,0 L ou 23,8 L com filtro). Diferencial: cerca de 14,0 L no eixo simples (4x2) e até 22,0 L no conjunto 6x4 (conferir na plaqueta)."
     },
     filtros: {
       oleo: 'PSL280 / PSL900',
@@ -140,11 +140,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISBe 5.9)', especificacao: 'SAE 15W-40 API CI-4 / CJ-4', capacidade: '19,5 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual (Eaton RT / FTS-16108LL)', especificacao: 'SAE 80W-90 API GL-4 (ou SAE 50)', capacidade: '12,0 L a 13,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial (Tração 6x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '18,0 L a 22,0 L (total 2 eixos)', intervalo: '60.000 km' },
+      { sistema: 'Diferencial (Tração 6x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '18,0 L (6x2) | 22,0 L (6x4 - total 2 eixos)', intervalo: '60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '28,0 L a 32,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 20.000 km. Misto/Urbano: 15.000 km. Severo (obra / fora de estrada / militar): 7.500 km ou 250 horas. Máximo: 12 meses. Caixa de ar varia conforme chassi/ano (ARS5376/ASR376 ou ARS9839/ASR839)."
+      1: "Rodoviário: 20.000 km. Misto/Urbano: 15.000 km. Severo (obra / fora de estrada / militar): 7.500 km ou 250 horas. Máximo: 12 meses. Caixa de ar varia conforme chassi/ano (ARS5376/ASR376 ou ARS9839/ASR839). Diferencial: ~18,0 L no 6x2 e ~22,0 L no 6x4 (conferir na plaqueta)."
     },
     filtros: {
       oleo: 'PSL283',
@@ -163,11 +163,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISB 6.7 - SCR)', especificacao: 'SAE 15W-40 / 10W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '20,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual / Eaton', especificacao: 'SAE 80W-90 API GL-4', capacidade: '9,5 L a 13,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '15,0 L a 22,0 L', intervalo: '40.000 km - 60.000 km' },
+      { sistema: 'Diferencial (4x2 / 6x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '15,0 L (4x2) | 22,0 L (6x2/6x4 - confirmar na plaqueta)', intervalo: '40.000 km - 60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '32,0 L a 38,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses."
+      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses. Diferencial: ~15,0 L no eixo simples (4x2) e até ~22,0 L no conjunto com tração/duplo eixo (conferir na plaqueta)."
     },
     filtros: {
       oleo: 'PSL283',
@@ -185,11 +185,11 @@ export const caminhoesFord = {
     sistemas: [
       { sistema: 'Motor (Cummins ISL 8.9 - SCR)', especificacao: 'SAE 15W-40 / 10W-40 API CJ-4 / CK-4 (Low SAPS)', capacidade: '28,0 L', intervalo: 'Ver nota [1]' },
       { sistema: 'Câmbio Manual / Eaton', especificacao: 'SAE 80W-90 API GL-4', capacidade: '9,5 L a 13,0 L', intervalo: '60.000 km' },
-      { sistema: 'Diferencial', especificacao: 'SAE 85W-140 API GL-5', capacidade: '15,0 L a 22,0 L', intervalo: '40.000 km - 60.000 km' },
+      { sistema: 'Diferencial (Tração 4x2 / 6x4)', especificacao: 'SAE 85W-140 API GL-5', capacidade: '15,0 L (4x2 - 1933) | 22,0 L (6x4 - 3131 - confirmar na plaqueta)', intervalo: '40.000 km - 60.000 km' },
       { sistema: 'Arrefecimento', especificacao: 'Aditivo Orgânico Long Life (50/50)', capacidade: '32,0 L a 38,0 L', intervalo: '2 anos' }
     ],
     notas: {
-      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses."
+      1: "Rodoviário: 30.000 km. Distribuição/Misto: 15.000 km. Severo (basculante / fora de estrada): 10.000 km ou 300 horas. Máximo: 12 meses. Diferencial: ~15,0 L no cavalo 4x2 (1933) e ~22,0 L no 6x4 (3131) (conferir na plaqueta)."
     },
     filtros: {
       oleo: 'PSL909',

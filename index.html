@@ -363,6 +363,15 @@ body{transition:background-color .25s,color .25s}
   .topo .dd{position:static}
   .topo .dd-lista,.topo #dd-modelo .dd-lista{left:14px;right:14px;width:auto;min-width:0;top:calc(100% - 2px)}
 }
+/* ---- navegação: só topo + abas fixos; trilha rola com a página ---- */
+.trilha{position:static;margin:0 0 14px;padding:0;background:none;border:0}
+.trilha a{text-decoration:none}.trilha a:hover{text-decoration:underline}
+.abas-veic{top:62px}
+.acoes-voltar{margin:0 0 14px}
+.lista-modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.lista-modelos a{display:block;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-left:5px solid var(--ambar);border-radius:12px;text-decoration:none;font-weight:600}
+.lista-modelos a:hover{background:var(--aviso-bg)}
+@media(max-width:900px){.trilha{margin:0 0 12px;padding:0}.abas-veic{top:auto}}
 </style>
 </head>
 <body>
@@ -753,7 +762,7 @@ VEICULOS.forEach(function(v){
     texto:texto, compacto:compacto(texto), codigos:codigos });
 });
 MONTADORAS.forEach(function(m){
-  INDICE.push({ titulo:m.nome, tag:m.veiculos.length+" veículos", href:"#/veiculo/"+m.veiculos[0].id, texto:norm(m.nome), compacto:compacto(m.nome) });
+  INDICE.push({ titulo:m.nome, tag:m.veiculos.length+" veículos", href:"#/marca/"+m.id, texto:norm(m.nome), compacto:compacto(m.nome) });
 });
 
 Object.keys(GRUPOS).forEach(function(k){
@@ -852,6 +861,30 @@ function limparPesquisa(){
   document.dispatchEvent(new CustomEvent("resetar-dd"));
 }
 
+var ddVeiculo, ddMarca, ultimoVeiculo = null;
+function hrefVeiculo(v, aba){ return "#/veiculo/"+v.id+(aba && aba !== "lub" ? "/"+aba : ""); }
+function trilhaVeiculo(v, extra){
+  return '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>›</span><a href="#/marca/'+slug(v.marca)+'">'+esc(v.marca)+'</a><span>›</span>'+
+    (extra ? '<a href="'+hrefVeiculo(v)+'">'+esc(v.modelo)+'</a><span>›</span><strong>'+extra+'</strong>' : '<strong>'+esc(v.modelo)+'</strong>')+'</nav>';
+}
+function abasVeiculo(v, abaId){
+  return '<nav class="abas-veic" aria-label="Seções do veículo"><span class="abas-rotulo" aria-hidden="true">Consultar:</span>'+ABAS_VEIC.map(function(a){
+    return '<a href="'+hrefVeiculo(v, a.id)+'"'+(a.id === abaId ? ' aria-current="page"' : '')+'>'+svg(a.ic,"")+'<span class="aba-longa">'+esc(a.rot)+'</span><span class="aba-curta">'+esc(a.curto)+'</span></a>';
+  }).join("")+'</nav>';
+}
+function paginaMarca(m){
+  return '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>›</span><strong>'+esc(m.nome)+'</strong></nav>'+
+    '<div class="ficha-cab"><h1>'+esc(m.nome)+'</h1><p class="lead">'+m.veiculos.length+' veículos cadastrados. Escolha o modelo.</p></div>'+
+    '<ul class="lista-modelos">'+m.veiculos.map(function(v){ return '<li><a href="#/veiculo/'+v.id+'">'+esc(v.modelo)+'</a></li>'; }).join("")+'</ul>';
+}
+/* o topo passa a mostrar a montadora e o veículo atuais */
+function sincronizarTopo(v){
+  var m = MONTADORAS.filter(function(x){ return x.nome === v.marca; })[0];
+  if(!m || !ddMarca || !ddVeiculo) return;
+  ddMarca.selecionar(m.id);
+  ddVeiculo.definir(m.veiculos.map(function(x){ return { valor:x.id, rotulo:x.modelo }; }));
+  ddVeiculo.selecionar(v.id);
+}
 function criarDD(raiz, rotulo, aoEscolher){
   var btn = raiz.querySelector(".dd-btn"), txt = raiz.querySelector(".dd-txt"), lista = raiz.querySelector(".dd-lista");
   var itens = [], atual = -1, valor = "";
@@ -906,13 +939,14 @@ function criarDD(raiz, rotulo, aoEscolher){
       });
       btn.disabled = !novos.length; fechar(false);
     },
+    selecionar: function(v){ var i = itens.map(function(x){ return x.valor; }).indexOf(v); if(i < 0) return; valor = v; txt.textContent = itens[i].rotulo; Array.prototype.forEach.call(lista.children, function(li, k){ li.setAttribute("aria-selected", k === i ? "true" : "false"); }); },
     limpar: function(){ valor = ""; txt.textContent = rotulo; Array.prototype.forEach.call(lista.children, function(li){ li.setAttribute("aria-selected", "false"); }); },
     abrir: function(){ btn.focus(); abrir(); }
   };
 }
 (function(){
-  var ddVeiculo = criarDD($("dd-modelo"), "Veículo", function(id){ location.hash = "#/veiculo/"+id; setTimeout(function(){ ddVeiculo.limpar(); }, 0); });
-  var ddMarca = criarDD($("dd-marca"), "Montadora", function(idMarca){
+  ddVeiculo = criarDD($("dd-modelo"), "Veículo", function(id){ location.hash = "#/veiculo/"+id; });
+  ddMarca = criarDD($("dd-marca"), "Montadora", function(idMarca){
     var m = MONTADORAS.filter(function(x){ return x.id === idMarca; })[0];
     ddVeiculo.definir(m ? m.veiculos.map(function(v){ return { valor:v.id, rotulo:v.modelo }; }) : []);
     setTimeout(function(){ ddVeiculo.abrir(); }, 0);
@@ -933,6 +967,7 @@ function rota(){
   var partes = h.split("/"), tipo = partes[0], id = partes.slice(1).join("/");
   var inicio = $("vista-inicio"), det = $("vista-detalhe");
   var rotaAtiva = "inicio", tituloPag = "";
+  if(tipo !== "veiculo" && tipo !== "filtro") ultimoVeiculo = null;
 
   if(tipo === "assunto"){
     var t = TOPICOS.filter(function(x){ return x.id === id; })[0];
@@ -941,7 +976,10 @@ function rota(){
     var pv = id.split("/"), aba = "lub";
     if(pv.length > 1 && ABAS_VEIC.some(function(a){ return a.id === pv[1]; })) aba = pv[1];
     var v = VEICULOS.filter(function(x){ return x.id === pv[0]; })[0];
-    if(v){ det.innerHTML = paginaVeiculo(v, aba); rotaAtiva = "veiculo/"+v.id; tituloPag = v.marca+" "+v.modelo; }
+    if(v){ det.innerHTML = paginaVeiculo(v, aba); rotaAtiva = "veiculo/"+v.id; tituloPag = v.marca+" "+v.modelo; ultimoVeiculo = { id:v.id, aba:aba }; sincronizarTopo(v); }
+  } else if(tipo === "marca"){
+    var mm = MONTADORAS.filter(function(x){ return x.id === id; })[0];
+    if(mm){ det.innerHTML = paginaMarca(mm); rotaAtiva = "marca/"+mm.id; tituloPag = mm.nome; }
   } else if(tipo === "filtro"){
     var pf = id.split("/"), gf = GRUPOS[pf[0]+"|"+pf[1]];
     if(gf){ det.innerHTML = paginaFiltro(gf); rotaAtiva = "filtro/"+id; tituloPag = gf.cod; }
@@ -983,7 +1021,11 @@ function urlCatalogo(cod){
 
 function paginaFiltro(g){
   var rot = ROTULO_FILTRO[g.tipo] || g.tipo;
-  return '<nav class="trilha" aria-label="Filtro selecionado"><strong>'+esc(g.cod)+'</strong><span>—</span><span>'+esc(rot)+'</span></nav>'+
+  var v = ultimoVeiculo && VEICULOS.filter(function(x){ return x.id === ultimoVeiculo.id; })[0];
+  var topo = v
+    ? trilhaVeiculo(v, esc(rot)+" "+esc(g.cod)) + abasVeiculo(v, "") + '<p class="acoes-voltar"><a class="botao-cat" href="'+hrefVeiculo(v, ultimoVeiculo.aba)+'">← Voltar a '+esc(v.marca+" "+v.modelo)+'</a></p>'
+    : '<nav class="trilha" aria-label="Você está em"><a href="#/inicio">Início</a><span>›</span><span>'+esc(rot)+'</span><span>›</span><strong>'+esc(g.cod)+'</strong></nav>';
+  return topo+
     '<div class="titulo-filtro"><span class="destaque-filtro">'+esc(g.cod)+'</span><small>'+esc(rot)+' Tecfil</small></div>'+corpoFiltro(g, false);
 }
 
@@ -1053,7 +1095,8 @@ var ABAS_VEIC = [
   { id:"lub", rot:"Lubrificantes", curto:"Lubrificantes", ic:"gota" },
   { id:"oleo", rot:"Filtro de óleo", curto:"Óleo", ic:"filtro", tipos:["oleo"] },
   { id:"combustivel", rot:"Filtro de combustível", curto:"Combustível", ic:"bomba", tipos:["preFiltroCombustivel","combustivel","sedimentador"] },
-  { id:"ar", rot:"Filtro de ar", curto:"Ar", ic:"vento", tipos:["ar","arSecundario"] }
+  { id:"ar", rot:"Filtro de ar", curto:"Ar", ic:"vento", tipos:["ar","arSecundario"] },
+  { id:"correias", rot:"Correias", curto:"Correias", ic:"correia" }
 ];
 
 function construcao(txt, extra){
@@ -1132,7 +1175,7 @@ function abaCorreias(v){
 
 function paginaVeiculo(v, abaId){
   var d = v.dados || {}, aba = ABAS_VEIC.filter(function(a){ return a.id === abaId; })[0] || ABAS_VEIC[0];
-  var h = '<nav class="trilha" aria-label="Veículo selecionado"><strong>'+esc(v.marca)+'</strong><span>—</span><span>'+esc(v.modelo)+'</span></nav>'+
+  var h = trilhaVeiculo(v, "")+
     '<nav class="abas-veic" aria-label="Seções do veículo">'+'<span class="abas-rotulo" aria-hidden="true">Consultar:</span>'+ABAS_VEIC.map(function(a){
       return '<a href="#/veiculo/'+v.id+(a.id === "lub" ? "" : "/"+a.id)+'"'+(a.id === aba.id ? ' aria-current="page"' : '')+'>'+svg(a.ic,"")+'<span class="aba-longa">'+esc(a.rot)+'</span><span class="aba-curta">'+esc(a.curto)+'</span></a>';
     }).join("")+'</nav>';

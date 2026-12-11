@@ -30,6 +30,37 @@ export const filtrosOleo = {
     }
   },
 
+     "PEL2011": {
+    tipo: "oleo",
+    especificacoes: { altura: 214, diametroExterno: 82.5, rosca: "Não possui", elemento: "Papel", observacao: "LINHA ECOLÓGICA", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 0.139, pesoBruto: 0.188, caixa: 6 },
+    conversoes: {
+      "Authomix": ["FOL2011"], "Baldwin": ["P7145"], "Donaldson": ["P550451"],
+      "Fleetguard": ["LF3754"], "Gonher": ["G3754"], "Hengst": ["E161HD28"],
+      "Js Asakashi": ["OE0085"], "Luberfiner": ["LP8741"], "Mahle": ["OX1024","OX1024D"],
+      "Mann": ["HU947/2X"], "Parker": ["REL814"], "Sakura": ["EO68020"],
+      "Tecfil": ["PEL2011"], "Turbo Filtros": ["TL30209ECO"], "Volkswagen": ["07W115436"],
+      "Vox": ["LE2011"], "Wega": ["WOE473"], "WIX": ["57711"]
+    },
+    aplicacoes: {
+      "Volkswagen": [
+        ["26280 Constellation","MAN D08 36 280","11/2011 - 2017"],
+        ["17260 Worker - Com Ref. Original: 2R0127177J","MAN D08 36 260","2012 - >"],
+        ["17280 (6x2 - Constellation) Com Ref. Original: 2R0127177J","MAN D08 36 280","11/2011 - 2020"],
+        ["17280 Constellation","MAN D08 36 280","2021 - >"],
+        ["24260","MAN D08 Euro V","2012 - 2017"],
+        ["25360 Constellation","Cummins ISL 8.9","2015 - >"],
+        ["26420 Constellation","Cummins ISL 8.9 420cv","2013 - >"],
+        ["30.280 - CRM / V-Tronic CRM CRM Manual / V-Tronic CRM Automatizado 8x2 Euro 5","MAN D08 6.9L 277 cv","2019 - >"],
+        ["31280 (Constellation) - Com Ref. Original: 2R0127177J","MAN D08 36 280","11/2011 - 2017"],
+        ["Constellation 24280","MAN D08 36 280 277cv","2011 - 2017"],
+        ["Constellation 30.280 CRM Manual / V-Tronic CRM Automatizado 8x2 Euro 5","MAN D08 6.9L 277 cv","2019 - >"],
+        ["Constellation 30.280 - CRM CRM Manual / V-Tronic CRM Automatizado 8x2 Euro 5","MAN D08 6.9L 277 cv","2019 - >"],
+        ["Constellation 30.280 - CRM / V-Tronic CRM CRM Manual / V-Tronic CRM Automatizado 8x2 Euro 5","MAN D08 6.9L 277 cv","2019 - >"],
+        ["Constellation 30330 30.330 V-TRONIC","8.9 L 24V SOHV L6","2012 - >"]
+      ]
+    }
+  },
+
   "PEL107": {
     tipo: "oleo",
     url: "https://catalogo.tecfil.com.br/search/pel107/produto/545",

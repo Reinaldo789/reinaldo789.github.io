@@ -1600,6 +1600,54 @@ export const filtrosCombustivel = {
     }
   },
 
+     "PEC3014": {
+    tipo: "combustivel",
+    especificacoes: { altura: 174, diametroExterno: 94, rosca: "Não possui", elemento: "Papel", observacao: "LINHA ECOLÓGICA", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 0.15, pesoBruto: 0.2, caixa: 6 },
+    conversoes: {
+      "Authomix": ["FCO3014"], "Baldwin": ["PF7935"], "Donaldson": ["P785373"],
+      "Fil Filter": ["MFE1339AMB"], "Fleetguard": ["FF5629"], "Hengst": ["E422KPD98"],
+      "Japanparts": ["FCBR63S"], "Js Asakashi": ["FE0028"], "Liebherr": ["10039308","10289138"],
+      "Mahle": ["KX435D"], "MAN": ["51125030061","51125030063"], "Mann": ["PU1059X"],
+      "Parker": ["REC153"], "Sakura": ["EF26070"], "Tecfil": ["PEC3014"],
+      "Turbo Filtros": ["TC30207ECO"], "Volkswagen": ["2V5201512","JZV201512"], "Vox": ["CE3014"],
+      "Wega": ["FCD0952"], "WIX": ["33173"]
+    },
+    aplicacoes: {
+      "Volkswagen": [
+        ["26280 Constellation","MAN D08 36 280","11/2011 - 2017"],
+        ["26280 Constellation","MAN D08 36 280","2020 - >"],
+        ["26280 Constellation","MAN D08 36 280","2018 - 2019"],
+        ["13190 Constellation / Worker - Com Ref. Original: 2R0127177J","MAN D08 34 190","2012 - >"],
+        ["14190 Constellation","MAN","2019 - >"],
+        ["15190 Constellation","MAN D08 34 190","2012 - >"],
+        ["15190 Worker","MAN D08 34 190","2012 - >"],
+        ["15190OD Para Ref. Orig: 2R0127177J","MAN","2012 - >"],
+        ["17190 Constellation","MAN D08 34 190","2012 - >"],
+        ["17190 Worker","MAN D08 34 190","2012 - >"],
+        ["17230 Worker - Com Ref. Original: 2R0127177J","MAN D08 Euro V","2012 - >"],
+        ["17230 Euro V","MAN D08","2018 - >"],
+        ["17230 Constellation 255CV","MAN D08 34 230","2015 - 2017"],
+        ["17230 Constellation 255CV","MAN D08 34 230","2018 - 2019"],
+        ["17230 Constellation 255CV","MAN D08 34 230","2020 - >"],
+        ["17230OD Euro 5","MAN","2012 - 12/2018"],
+        ["17260 Worker - Com Ref. Original: 2R0127177J","MAN D08 36 260","2012 - >"],
+        ["17280 Constellation","MAN D08 36 280","2021 - >"],
+        ["17280 (6x2 - Constellation) Com Ref. Original: 2R0127177J","MAN D08 36 280","11/2011 - 2020"],
+        ["19390 Constellation 400cv","Cummins ISL 8.9","2012 - >"],
+        ["23230 4.6 L 16V SOHV L4","MAN D08 34 190","2020 - >"],
+        ["23230 4.6 L 16V SOHV L4","MAN D08 34 190","2014 - >"],
+        ["23230 4.6 L 16V SOHV L4","MAN D08 34 190","2018 - 2019"],
+        ["24260 Constellation","MAN D0836260","2019 - >"],
+        ["25360 Constellation","Cummins ISL 8.9","2015 - >"],
+        ["26420 Constellation","Cummins ISL 8.9 420cv","2013 - >"],
+        ["30.280 - CRM / V-Tronic CRM CRM Manual / V-Tronic CRM Automatizado 8x2 Euro 5","MAN D08 6.9L 277 cv","2019 - >"],
+        ["31280 (Constellation) - Com Ref. Original: 2R0127177J","MAN D08 36 280","11/2011 - 2017"],
+        ["31280 Constellation","MAN D0836280","2018 - 2019"],
+        ["31280 Constellation","MAN D0836280","2020 - >"]
+      ]
+    }
+  },
+
   PSC355: {
     tipo: "combustivel",
     url: "https://catalogo.tecfil.com.br/search/PSC355",

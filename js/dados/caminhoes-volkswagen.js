@@ -153,7 +153,7 @@ export const caminhoesVW = {
       ar: 'ARS9839',
       arSecundario: 'ASR839',
       combustivel: 'PEC3014',
-      sedimentador: 'PSD981 / PSD981/6 (Com copo)'
+      sedimentador: 'PSD981/6 (Com copo) / PSD981 (Sem copo)'
     }
   }
 };

@@ -12,7 +12,7 @@ export const caminhoesVW = {
     },
     filtros: {
       oleo: 'PSL339',
-      ar: 'ARS9839 / ASR839',
+      ar: 'ARS9839',
       arSecundario: 'ASR839',
       combustivel: 'PSC491',
       sedimentador: 'PSD970/1'
@@ -51,11 +51,11 @@ export const caminhoesVW = {
       1: "Configuração com bomba injetora rotativa e bomba elétrica no cavalete do filtro (sem ARLA 32). Conferir o tipo de rosca/copo do cavalete e a pressão da bomba elétrica para não saturar ou vazar o elemento filtrante, além de drenar água com frequência."
     },
     filtros: {
-      oleo: 'PSL339 / PSL340',
-      ar: 'ARS9839 / ARL8891',
+      oleo: 'PSL339',
+      ar: 'ARS9839',
       arSecundario: 'ASR839',
-      combustivel: 'PSC491 / PSC71',
-      sedimentador: 'PSD970/1 / PSD480'
+      combustivel: 'PSC491',
+      sedimentador: 'PSD970/1'
     }
   },
 
@@ -75,7 +75,7 @@ export const caminhoesVW = {
       ar: 'ARL8891',
       arSecundario: 'ASR839',
       combustivel: 'PSC75',
-      sedimentador: 'PSD470/1 / PSD980'
+      sedimentador: 'PSD470/1'
     }
   },
 
@@ -95,7 +95,7 @@ export const caminhoesVW = {
       ar: 'ARL8891',
       arSecundario: 'ASR839',
       combustivel: 'PSC75',
-      sedimentador: 'PSD470/1 / PSD980'
+      sedimentador: 'PSD470/1'
     }
   },
 
@@ -129,11 +129,11 @@ export const caminhoesVW = {
       1: "Motores MAN D0834 Euro V (ex.: Delivery 8.160, 9.160, 10.160; Worker/Constellation 13.190, 15.190, 17.190, 17.230) utilizam sistema EGR refrigerado sem ARLA 32. Exige rigorosamente óleo Low SAPS para evitar obstrução do sistema de escape."
     },
     filtros: {
-      oleo: 'PEL807 / PEL1998',
-      ar: 'ARS5139 / ARL8892',
+      oleo: 'PEL807',
+      ar: 'ARS5139',
       arSecundario: 'ASR139',
-      combustivel: 'PEC3023 / PEC3014',
-      sedimentador: 'PSD470/1 / PSD960'
+      combustivel: 'PEC3023',
+      sedimentador: 'PSD470/1'
     }
   },
 
@@ -149,10 +149,10 @@ export const caminhoesVW = {
       1: "Motores MAN D0836 Euro V (ex.: 17.280, 24.280, 26.280, 31.280) utilizam sistema EGR refrigerado sem ARLA 32; versões Euro VI utilizam sistema SCR com ARLA 32. Exige rigorosamente óleo Low SAPS para evitar obstrução do sistema de pós-tratamento."
     },
     filtros: {
-      oleo: 'PEL2011 / PEL1998 (WEGA WOE-473)',
-      ar: 'ARS5139 / ARL8892',
+      oleo: 'PEL2011',
+      ar: 'ARS9839',
       arSecundario: 'ASR139',
-      combustivel: 'PEC3014 (WEGA FCD-0952)',
+      combustivel: 'PEC3014',
       sedimentador: 'PSD490/1 / PSD980/6 (MAHLE KC 637/1)'
     }
   }

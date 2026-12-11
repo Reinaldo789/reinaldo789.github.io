@@ -73,6 +73,58 @@ export const filtrosAr = {
     }
   },
 
+     "ASR839": {
+    tipo: "ar",
+    especificacoes: { altura: 422, diametroExterno: 144, diametroInterno: 112, rosca: "Não possui", elemento: "Feltro", observacao: "SUBSTITUI O ACP429. CADA CAIXA CONTÉM 2 FILTROS QUE DEVEM SER APLICADOS EM CONJUNTO", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 0.62, pesoBruto: 0.827, caixa: 1 },
+    conversoes: {
+      "Alliance": ["A63452802060097"], "Authomix": ["FAR0839"], "Baldwin": ["RS5628"],
+      "Bosch": ["0986B03406"], "Delkraft": ["DRI040"], "Delphi": ["EFA964"],
+      "Donaldson": ["P621918"], "Donsson": ["DA4957"], "Fleetguard": ["AF26211"],
+      "Ford": ["BG1X9E673BA"], "Fram": ["CA5626SYPU","FLI6121"], "Hengst": ["E1068LS"],
+      "Japanparts": ["FA9839SY"], "Js Asakashi": ["A0515IN"], "KSPG": ["50014904"],
+      "Mahle": ["LXS260"], "MAN": ["2S0129620C"], "Mann": ["CF1552"],
+      "Master Parts": ["MM100328"], "Mercedes Benz": ["3760948004","6345280206","A3760948004"], "Parker": ["AR6353RS"],
+      "Partmo": ["AP5628"], "Tecfil": ["ASR839"], "Trp": ["915006"],
+      "Turbo Filtros": ["TR5626SYPU"], "Unifilter": ["UA5627PUF"], "Volkswagen": ["2S0129620A","2SO129620"],
+      "Vox": ["HDS839"], "Vox Antigo": ["HDS2634"], "Wega": ["WAP103/S"],
+      "WIX": ["W48210BR","WA48210"], "Xanfil": ["XS07"]
+    },
+    aplicacoes: {
+      "Volkswagen": [
+        ["26280 Constellation","MAN D08 36 280","11/2011 - 2017"],
+        ["26280 Constellation","MAN D08 36 280","2020 - >"],
+        ["26280 Constellation","MAN D08 36 280","2018 - 2019"],
+        ["13170 6BTAA (Separador de água ref. original: 2R0127177 ou 2TD127491A)","Cummins","01/2000 - >"],
+        ["13170E Ref. Original: 2R0127177D e 2R0127177C","CUMMINS 4 ISBE","12/2003 - >"],
+        ["13180 MWM 6.10 TCA SERIE 10 / X10 6.5 L 12V SOHV L6","MWM 6.10 TCA","2000 - 2005"],
+        ["13180","Cummins 6CT","01/2000 - >"],
+        ["13180E Worker - Ref. Original 2R0127177D","MWM 4.12 TCE","12/2003 - 12/2014"],
+        ["13180E Worker - Ref. Original 2R0127177C","MWM 4.12 TCE","12/2003 - 12/2014"],
+        ["13190 Com Ref. Original: 2RK127177B","Cummins 6BTAA","2001 - 2005"],
+        ["13190 Com Ref. Original: 2TD127491A","Cummins 6BTAA","2001 - 2005"],
+        ["15170 Int. 4ISBE","Cummins","01/00 - >"],
+        ["15170E Worker - Ref. Original: 2R0127177D e 2R0127177C","CUMMINS 4 ISBE","12/2003 - >"],
+        ["15180 6.10 TCA","MWM","01/00 - >"],
+        ["15180E Worker - Ref. Original: 2R0127177C","MWM 4.12 TCE","05/2005 - >"],
+        ["15180E Constellation - Ref. Original 2R0127177C","MWM 4.12 TCE","10/2006 - >"],
+        ["15180E Constellation - Ref. Original 2R0127177D","MWM 4.12 TCE","10/2006 - >"],
+        ["15180E Worker - Ref. Original: 2R0127177D","MWM 4.12 TCE","05/2005 - >"],
+        ["15190 6BTAA 5.9","Cummins","2002 - >"],
+        ["15190E","Cummins","01/2004 - >"],
+        ["15190EOD","MWM 4.12 TCE EuroIII","2006 - 2012"],
+        ["15190OD Para Ref. Orig: 2R0127177J","MAN","2012 - >"],
+        ["17180 6.10 TCA","MWM","01/2006 - >"],
+        ["17210 6BTAA","Cummins","01/2000 - >"],
+        ["17210 6BTAA","Cummins","05/02 - >"],
+        ["17210 6.10 TCA","MWM","05/02 - >"],
+        ["17210EOD Ref. Original 2R0127177D","MWM 4.12 TCAE","04/2004 - >"],
+        ["17210EOD Ref. Original 2R0127177C","MWM 4.12","04/2004 - >"],
+        ["17210EOD Ref. Original 2R0127177C","MWM 6.12 TCAE","12/2005 - >"],
+        ["17210EOD Ref. Original 2R0127177D","MWM 6.12 TCAE","12/2005 - >"]
+      ]
+    }
+  },
+
      "ARS9839": {
     tipo: "ar",
     especificacoes: { altura: 408.5, diametroExterno: 263, diametroInterno: 149, rosca: "Não possui", elemento: "Papel", observacao: "SUBSTITUI O ACP429. CADA CAIXA CONTÉM 2 FILTROS QUE DEVEM SER APLICADOS EM CONJUNTO", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 2.574, pesoBruto: 2.914, caixa: 1 },

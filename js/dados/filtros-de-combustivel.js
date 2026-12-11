@@ -665,15 +665,14 @@ export const filtrosCombustivel = {
     }
   },
 
-  "PSC75": {
+    "PSC75": {
     tipo: "combustivel",
-    url: "https://catalogo.tecfil.com.br/search/psc75/produto/529",
-    especificacoes: { altura: null, diametroExterno: null, diametroInterno: null, rosca: null, elemento: "Papel" },
+    especificacoes: { altura: 172, diametroExterno: 93.2, rosca: "M20 x 1,5", elemento: "Papel", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 0.654, pesoBruto: 0.728, caixa: 12 },
     conversoes: {
       "Alliance": ["A99909002510097"], "Authomix": ["FCO0075"], "Baldwin": ["BF7813"],
-      "Bosch": ["0986BF0243"], "Controil": ["CHFF00007"], "Cummins": ["3978040", "4897897"],
+      "Bosch": ["0986BF0243"], "Controil": ["CHFF00007"], "Cummins": ["3978040","4897897"],
       "Delkraft": ["DSC746"], "Delphi": ["HDF422"], "Fleetguard": ["FF5421"],
-      "Ford": ["BG5X9155AA"], "Fram": ["P9454", "P9697"], "Gonher": ["GP548"],
+      "Ford": ["BG5X9155AA"], "Fram": ["P9454","P9697"], "Gonher": ["GP548"],
       "Hengst": ["H414WK"], "Japanparts": ["FCBR56S"], "Js Asakashi": ["FC0040"],
       "KSPG": ["50014158"], "Luberfiner": ["LFF5421"], "Mahle": ["K440"],
       "Mann": ["WK950/21"], "Master Parts": ["MM100020"], "Parker": ["RC376"],
@@ -684,47 +683,42 @@ export const filtrosCombustivel = {
     },
     aplicacoes: {
       "Ford": [
-        ["1317E 3.9 CUMMINS 4ISBE", "02/2005", "- 07/2010"],
-        ["1317E 3.9 CUMMINS 4ISBE", "08/2010", "- >"],
-        ["1517E 3.9 CUMMINS INT. 4 ISBE", "08/2010", "- >"],
-        ["1517E 3.9 CUMMINS INT. 4 ISBE", "02/2005", "- 07/2010"],
-        ["1717E 3.9 L 16V INTERACT", "2005", "- 07/2010"],
-        ["1717E 3.9 L 16V INTERACT", "08/2010", "- >"],
-        ["1722E 5.9 Cummins Int.6 ISBE", "08/2010", "- >"],
-        ["1722E 5.9 Cummins Int.6 ISBE", "01/2006", "- 07/2010"],
-        ["2422E 5.9 Cummins Int.6 ISBE", "08/2010", "- >"],
-        ["2422E 5.9 Cummins Int.6 ISBE", "01/2006", "- 07/2010"],
-        ["2428E INTERACT 6 ISBE", "5.9", "08/2010"]
-      ],
-      "- >": [
-        ["Diesel 2428E", "INTERACT 6 ISBE", "5.9"],
-        ["2006 - 07/2010", "Diesel", "2622E"],
-        ["INTERACT 6 5.9 L 24V SOHV L6", "2006", "- 07/2010"],
-        ["2622E INTERACT 6", "5.9 L 24V SOHV L6", "08/2010"],
-        ["Diesel 2628E", "Cummins Int. 6 ISBE", "08/2010"],
-        ["Diesel 2628E", "Cummins Int. 6 ISBE", "2006"],
-        ["- 07/2010 Diesel", "815E", "Cummins Int. 4 ISBE"],
-        ["02/2005 - 07/2010", "Diesel", "815E"],
-        ["Cummins Int. 4 ISBE 08/2010", "- >", "Diesel"],
-        ["Diesel EuroCargo", "230E24", "TECTOR F4AE0681D"],
-        ["06/2006 - >", "Diesel", "EuroCargo"],
-        ["230E22 TECTOR F4AE0681D", "01/2006", "- >"],
-        ["Tector 11-190 4X2 (Euro 5)", "FPT P7 190cv", "2022"]
+        ["1317E","3.9 CUMMINS 4ISBE","08/2010 - >"],
+        ["1317E","3.9 CUMMINS 4ISBE","02/2005 - 07/2010"],
+        ["1517E","3.9 CUMMINS INT. 4 ISBE","02/2005 - 07/2010"],
+        ["1517E","3.9 CUMMINS INT. 4 ISBE","08/2010 - >"],
+        ["1717E","3.9 L 16V INTERACT","08/2010 - >"],
+        ["1717E","3.9 L 16V INTERACT","2005 - 07/2010"],
+        ["1722E","5.9 Cummins Int.6 ISBE","08/2010 - >"],
+        ["1722E","5.9 Cummins Int.6 ISBE","01/2006 - 07/2010"],
+        ["2422E","5.9 Cummins Int.6 ISBE","08/2010 - >"],
+        ["2422E","5.9 Cummins Int.6 ISBE","01/2006 - 07/2010"],
+        ["2428E INTERACT 6 ISBE","5.9","08/2010 - >"],
+        ["2428E INTERACT 6 ISBE","5.9","2006 - 07/2010"],
+        ["2622E INTERACT 6","5.9 L 24V SOHV L6","2006 - 07/2010"],
+        ["2622E INTERACT 6","5.9 L 24V SOHV L6","08/2010 - >"],
+        ["2628E","Cummins Int. 6 ISBE","08/2010 - >"],
+        ["2628E","Cummins Int. 6 ISBE","2006 - 07/2010"],
+        ["815E","Cummins Int. 4 ISBE","02/2005 - 07/2010"],
+        ["815E","Cummins Int. 4 ISBE","08/2010 - >"]
       ],
       "Grove": [
-        ["RT500E-2 QSB6.7-C240", "-", "RT500E-2"],
-        ["QSB6.7-C275 -", "RT535E / RT540E / RT545E", "QSB6.7"],
-        ["2007 - 2007", "-", "HYUNDAI"],
-        ["R290NLC7A QSB6.7 C220", "2007", "- 2007"]
+        ["RT500E-2","QSB6.7-C240","-"],
+        ["RT500E-2","QSB6.7-C275","-"],
+        ["RT535E / RT540E / RT545E","QSB6.7","2007 - 2007"]
+      ],
+      "Hyundai": [
+        ["R290NLC7A","QSB6.7 C220","2007 - 2007"]
       ],
       "IVECO": [
-        ["EuroCargo 170E22", "TECTOR F4AE0681D", "06/2006"]
-      ],
-      "-": [
-        ["Tector 170E25T IVECO FPT", "2009", "- >"],
-        ["Tector 170E27 IVECO FPT", "2009", "- >"],
-        ["Tector 240E25S IVECO FPT", "2009", "- >"],
-        ["Tector 240E27 IVECO FPT", "2009", "- >"]
+        ["EuroCargo 170E22","TECTOR F4AE0681D","06/2006 - >"],
+        ["EuroCargo 230E24","TECTOR F4AE0681D","06/2006 - >"],
+        ["EuroCargo 230E22","TECTOR F4AE0681D","01/2006 - >"],
+        ["Tector 11-190 4X2 (Euro 5)","FPT P7 190cv","2022 - >"],
+        ["Tector 170E25T","IVECO FPT","2009 - >"],
+        ["Tector 170E27","IVECO FPT","2009 - >"],
+        ["Tector 240E25S","IVECO FPT","2009 - >"],
+        ["Tector 240E27","IVECO FPT","2009 - >"]
       ]
     }
   },

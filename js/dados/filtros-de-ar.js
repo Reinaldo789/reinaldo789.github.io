@@ -73,6 +73,61 @@ export const filtrosAr = {
     }
   },
 
+     "ARS9839": {
+    tipo: "ar",
+    especificacoes: { altura: 408.5, diametroExterno: 263, diametroInterno: 149, rosca: "Não possui", elemento: "Papel", observacao: "SUBSTITUI O ACP429. CADA CAIXA CONTÉM 2 FILTROS QUE DEVEM SER APLICADOS EM CONJUNTO", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 2.574, pesoBruto: 2.914, caixa: 1 },
+    conversoes: {
+      "Alliance": ["A63452803060097"], "Authomix": ["FAR9839"], "Baldwin": ["RS5627"],
+      "Bosch": ["0986B03003"], "Controil": ["CHFA00002"], "Cummins": ["2S0129620"],
+      "Delkraft": ["DR1329/1"], "Delphi": ["EFA946"], "Donaldson": ["P618941"],
+      "Donsson": ["DA2957"], "FAM": ["FA9316"], "Filtran": ["2059839"],
+      "Fleetguard": ["AF25997"], "Ford": ["BG1X9601BA","BG6X9601AA"], "Fram": ["CA5626CPU","CA5626PU","FLI6120"],
+      "Franig": ["HCA5626"], "Gonher": ["GA864R"], "Hengst": ["E1068L"],
+      "Inpeca": ["SRS7802"], "Japanparts": ["FA9839S"], "Js Asakashi": ["A0515OUT"],
+      "KS": ["50013266"], "KSPG": ["50014902"], "Luberfiner": ["LAF5959"],
+      "Mahle": ["LX1716","LX1716/1"], "Mann": ["C27830","C27830/1"], "Master Parts": ["MM100327"],
+      "Mercedes Benz": ["A6345280306"], "Parker": ["AR5626RS","AR5626S"], "Partmo": ["AP5627"],
+      "Purolator": ["A1144"], "Sakura": ["A5328"], "Tecfil": ["ARS9839"],
+      "Trp": ["915005"], "Turbo Filtros": ["TR1826PU"], "Unifilter": ["UA5626PU"],
+      "Volkswagen": ["2S0129620","2S0129620B"], "Vox": ["HD9839"], "Vox Antigo": ["HD2631"],
+      "Wega": ["WAP103"], "WIX": ["W48915BR","WA48915"], "Xanfil": ["XL2107"]
+    },
+    aplicacoes: {
+      "Volkswagen": [
+        ["26280 Constellation","MAN D08 36 280","11/2011 - 2017"],
+        ["26280 Constellation","MAN D08 36 280","2020 - >"],
+        ["26280 Constellation","MAN D08 36 280","2018 - 2019"],
+        ["13170 6BTAA (Separador de água ref. original: 2R0127177 ou 2TD127491A)","Cummins","01/2000 - >"],
+        ["13170E Ref. Original: 2R0127177D e 2R0127177C","CUMMINS 4 ISBE","12/2003 - >"],
+        ["13180","Cummins 6CT","01/2000 - >"],
+        ["13180 MWM 6.10 TCA SERIE 10 / X10 6.5 L 12V SOHV L6","MWM 6.10 TCA","2000 - 2005"],
+        ["13180E Worker - Ref. Original 2R0127177D","MWM 4.12 TCE","12/2003 - 12/2014"],
+        ["13180E Worker - Ref. Original 2R0127177C","MWM 4.12 TCE","12/2003 - 12/2014"],
+        ["13190 Com Ref. Original: 2RK127177B","Cummins 6BTAA","2001 - 2005"],
+        ["13190 Com Ref. Original: 2TD127491A","Cummins 6BTAA","2001 - 2005"],
+        ["15170 Int. 4ISBE","Cummins","01/00 - >"],
+        ["15170E Worker - Ref. Original: 2R0127177D e 2R0127177C","CUMMINS 4 ISBE","12/2003 - >"],
+        ["15180 6.10 TCA","MWM","01/00 - >"],
+        ["15180E Worker - Ref. Original: 2R0127177C","MWM 4.12 TCE","05/2005 - >"],
+        ["15180E Constellation - Ref. Original 2R0127177C","MWM 4.12 TCE","10/2006 - >"],
+        ["15180E Constellation - Ref. Original 2R0127177D","MWM 4.12 TCE","10/2006 - >"],
+        ["15180E Worker - Ref. Original: 2R0127177D","MWM 4.12 TCE","05/2005 - >"],
+        ["15190 6BTAA 5.9","Cummins","2002 - >"],
+        ["15190E","Cummins","01/2004 - >"],
+        ["15190EOD","MWM 4.12 TCE EuroIII","2006 - 2012"],
+        ["15190OD Para Ref. Orig: 2R0127177J","MAN","2012 - >"],
+        ["17180 6.10 TCA","MWM","01/2006 - >"],
+        ["17210 6BTAA","Cummins","01/2000 - >"],
+        ["17210 6BTAA","Cummins","05/02 - >"],
+        ["17210 6.10 TCA","MWM","05/02 - >"],
+        ["17210EOD Ref. Original 2R0127177D","MWM 4.12 TCAE","04/2004 - >"],
+        ["17210EOD Ref. Original 2R0127177C","MWM 4.12","04/2004 - >"],
+        ["17210EOD Ref. Original 2R0127177C","MWM 6.12 TCAE","12/2005 - >"],
+        ["17210EOD Ref. Original 2R0127177D","MWM 6.12 TCAE","12/2005 - >"]
+      ]
+    }
+  },
+
     "ARS2868": {
     tipo: "ar",
     especificacoes: { altura: 321, diametroExterno: 125, diametroInterno: 77.5, elemento: "Papel" },

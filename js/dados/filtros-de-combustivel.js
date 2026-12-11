@@ -49,6 +49,51 @@ export const filtrosCombustivel = {
     }
   },
 
+     "PSD981": {
+    tipo: "combustivel",
+    especificacoes: { altura: 209, diametroExterno: 111, rosca: "1\\", elemento: "Papel", observacao: "SUBSTITUI O ACP429. CADA CAIXA CONTÉM 2 FILTROS QUE DEVEM SER APLICADOS EM CONJUNTO", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 0.884, pesoBruto: 0.932, caixa: 6 },
+    conversoes: {
+      "Mahle": ["KC637/1","KC500D","KC595"], "Donaldson": ["P579029"], "Fleetguard": ["FS20223"],
+      "Mann": ["WK10002/1x"], "Massey Ferguson": ["6298164M1"], "Parker": ["R120LJ10MAQII"],
+      "Sakura": ["SFC3101010"], "Turbo Filtros": ["TBS1012/1"], "Volkswagen": ["2R0127177J"],
+      "Vox": ["FBS981"], "Wega": ["FCD30123"]
+    },
+    aplicacoes: {
+      "Volkswagen": [
+        ["26280 Constellation","MAN D08 36 280","11/2011 - 2017"],
+        ["10160 Euro 5","Cummins ISF 160","2012 - >"],
+        ["13160 Delivery","Cummins ISF 3.8L 162 cv","2020 - >"],
+        ["13170E Worker","MWM","2010 - >"],
+        ["13190 Constellation / Worker - Com Ref. Original: 2R0127177J","MAN D08 34 190","2012 - >"],
+        ["14190 Constellation","MAN","2019 - >"],
+        ["15190 Constellation","MAN D08 34 190","2012 - >"],
+        ["15190 Worker","MAN D08 34 190","2012 - >"],
+        ["15190OD Para Ref. Orig: 2R0127177J","MAN","2012 - >"],
+        ["17190 Constellation","MAN D08 34 190","2012 - >"],
+        ["17190 Worker","MAN D08 34 190","2012 - >"],
+        ["17230 Worker - Com Ref. Original: 2R0127177J","MAN D08 Euro V","2012 - >"],
+        ["17230 Euro V","MAN D08","2018 - >"],
+        ["17230 Constellation 255CV","MAN D08 34 230","2015 - 2017"],
+        ["17230 Constellation 255CV","MAN D08 34 230","2018 - 2019"],
+        ["17250 Worker","MWM","2010 - >"],
+        ["17250E (Constellation/Worker) - Com Ref. Original: 2R0127177J","Cummins","2003 - >"],
+        ["17260 Worker - Com Ref. Original: 2R0127177J","MAN D08 36 260","2012 - >"],
+        ["17280 (6x2 - Constellation) Com Ref. Original: 2R0127177J","MAN D08 36 280","11/2011 - 2020"],
+        ["19320 Constellation - Com Ref. Original: 2R0127177J","Cummins","01/2004 - >"],
+        ["24250 Worker / Constellation","Cummins Int. 6 ISBE","2003 - 2013"],
+        ["24250 Constellation","Cummins eletrônico","2003 - >"],
+        ["24260 Constellation","MAN D0836260","2019 - >"],
+        ["24260","MAN D08 Euro V","2012 - 2017"],
+        ["24320 Contesllation","Cummins eletrônico","2010 - >"],
+        ["24320 Constellation","Cummins ISC Turbo Intercooler","01/2009 - >"],
+        ["30.280 - CRM / V-Tronic CRM CRM Manual / V-Tronic CRM Automatizado 8x2 Euro 5","MAN D08 6.9L 277 cv","2019 - >"],
+        ["31260","Euro 5","2012 - >"],
+        ["31280 (Constellation) - Com Ref. Original: 2R0127177J","MAN D08 36 280","11/2011 - 2017"],
+        ["31320 Constellation (6x4)","Cummins eletrônico","2007 - >"]
+      ]
+    }
+  },
+
      "PSC454": {
     tipo: "combustivel",
     especificacoes: { altura: 188.6, diametroInterno: 85.4, rosca: "Não possui", elemento: "Papel", observacao: "COM SEXTAVADO" },

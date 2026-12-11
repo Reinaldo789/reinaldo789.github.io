@@ -757,7 +757,7 @@ export const filtrosOleo = {
     }
   },
 
-  "PSL283": {
+    "PSL283": {
     tipo: "oleo",
     especificacoes: { altura: 174.5, diametroExterno: 93.5, rosca: "M27 x 2", elemento: "Papel", observacao: "PODE SUBSTITUIR O PSL352", valvulaAntiRetorno: "Não", valvulaAlivio: "Não", pesoLiquido: 0.789, pesoBruto: 0.859, caixa: 12 },
     conversoes: {
@@ -777,10 +777,23 @@ export const filtrosOleo = {
       "WIX": ["WL57037"]
     },
     aplicacoes: {
+      "Case": [
+        ["580 M Series 2","Case 445M2","-"],
+        ["580 M Turbo Series 2","Case 445TM2","-"],
+        ["580 M Turbo Series 2","-","-"],
+        ["580 Super M Series 2","-","-"],
+        ["580 Super M Series II","Case 445T (4.5L) Turbo Engine","-"],
+        ["580 SUPER N / 580SN / 590 SUPER N","445TA/E3","2010 - >"],
+        ["580 Super R (3)","Iveco F4GE (4,5 l) 98cv","2008 - >"],
+        ["580N","445T/M3","-"]
+      ],
+      "Fiat Iveco": [
+        ["GRAN CLASS 150S21 GRAN CLASS 150S21 - N45 206CV","4.5 L 16V DOHC L4","2016 - >"]
+      ],
       "Ford": [
+        ["1119 Cargo (4.5 L 16V SOHV L4) 189cv","ISB 4.5","2014 - >"],
         ["1317E","3.9 CUMMINS 4ISBE","02/2005 - 07/2010"],
         ["1317E","3.9 CUMMINS 4ISBE","08/2010 - >"],
-        ["1119 Cargo (4.5 L 16V SOHV L4) 189cv","ISB 4.5","2014 - >"],
         ["1319 Cargo","Cummins ISB4.5 186 P7-1","2012 - >"],
         ["1517E","3.9 CUMMINS INT. 4 ISBE","08/2010 - >"],
         ["1517E","3.9 CUMMINS INT. 4 ISBE","02/2005 - 07/2010"],
@@ -798,16 +811,7 @@ export const filtrosOleo = {
         ["2428E INTERACT 6 ISBE","5.9","08/2010 - >"],
         ["2428E INTERACT 6 ISBE","5.9","2006 - 07/2010"],
         ["2429 CARGO","Cummins","2012 - >"],
-        ["2622E INTERACT 6","5.9 L 24V SOHV L6","08/2010 - >"],
-        ["2622E INTERACT 6","5.9 L 24V SOHV L6","2006 - 07/2010"],
-        ["2623 Cargo 2623 230cv","Cummins ISB6.7 226 P7","2012 - >"],
-        ["2628E","Cummins Int. 6 ISBE","2006 - 07/2010"],
-        ["2628E","Cummins Int. 6 ISBE","08/2010 - >"],
-        ["2629 Cargo","Cummins ISB6.7 286 P7","2012 - >"],
-        ["712 a partir do chassi 351880","CUMMINS B3.9 EURO 3","05/2009 - >"],
-        ["712E","CUMMINS 4 ISBE","2007 - >"],
-        ["815E","Cummins Int. 4 ISBE","02/2005 - 07/2010"],
-        ["815E a partir do chassi 369095","Cummins Int. 4 ISBE","2010 - >"]
+        ["2622E INTERACT 6","5.9 L 24V SOHV L6","08/2010 - >"]
       ]
     }
   },

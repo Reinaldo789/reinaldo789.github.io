@@ -151,9 +151,9 @@ export const caminhoesVW = {
     filtros: {
       oleo: 'PEL2011',
       ar: 'ARS9839',
-      arSecundario: 'ASR139',
+      arSecundario: 'ASR839',
       combustivel: 'PEC3014',
-      sedimentador: 'PSD490/1'
+      sedimentador: 'PSD981 OU PSD981/6 (COM COPO)'
     }
   }
 };
